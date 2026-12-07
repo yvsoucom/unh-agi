@@ -1,0 +1,69 @@
+# UNH-AGI v0.5.0
+
+**Author:** Lican Huang  
+**License:** MIT License  
+**Copyright:** (c) 2026 Lican Huang
+
+UNH-AGI is a local research prototype for investigating the Universal Notation Hypothesis. It uses three cooperating hubs:
+
+1. **Intelligence Hub (Layer 1):** task discovery, planning, orchestration, constrained notation engineering and feedback.
+2. **Universal Notation Hub (Layer 2):** notation registration, repositories, validation, mappings, capability discovery, versioning and provenance.
+3. **Interpretation and Implementation Hub (Layer 3):** notation interpreters, domain implementations, execution dispatch and evaluation.
+
+## New in v0.5
+
+- **Quality-aware mapping routes:** mapping edges now declare confidence, estimated semantic loss and execution cost.
+- **Adaptive route selection:** the mapping graph uses a cost-aware shortest-path algorithm rather than choosing the first breadth-first route.
+- **Explainable route planning:** the agent reports mapper IDs, route cost, declared reliability, estimated cumulative semantic loss and execution cost.
+- **Route execution trace:** completed transformations include the selected route metrics.
+- **Author and license metadata:** project metadata identifies Lican Huang; the repository includes the standard MIT License.
+
+Route weights can be customized by callers. Defaults prioritize reliability, then semantic preservation, with a smaller contribution from declared execution cost. These values are currently integrator-supplied metadata, not empirically calibrated measurements.
+
+## Run
+
+Requires Python 3.10+ and no third-party runtime packages. Run from this directory:
+
+```bash
+python __main__.py registry
+python __main__.py discover --task "create calligraphy using brush strokes" --domain calligraphy
+python __main__.py plan-route
+python __main__.py route
+python __main__.py calligraphy
+python __main__.py music
+python __main__.py cross-domain
+python __main__.py notation-lab
+python -m unittest discover -s tests -v
+```
+
+## Adaptive route model
+
+For each mapping edge, the prototype combines three declared quantities:
+
+- reliability cost: `-log(confidence)`
+- semantic-loss cost: the declared semantic-loss estimate
+- execution cost: the declared relative cost
+
+The default route cost is:
+
+`-log(confidence) + 3 × semantic_loss + 0.1 × execution_cost`
+
+Path reliability is multiplied across edges. Cumulative semantic loss is estimated as `1 - product(1 - loss_i)`. These are planning heuristics, not claims of measured semantic equivalence. Route selection can only choose among registered mappings; it does not yet learn mappings from data.
+
+## Research boundaries
+
+- Task-to-notation discovery remains lexical and explainable, not deep semantic understanding.
+- Route optimization operates on declared metadata; confidence, loss and cost need empirical calibration.
+- CWSR is a small CWSR-Lite demonstration, not the complete CWSR specification or the full Calligraphy repository.
+- Music events are symbolic; no audio renderer is included.
+- Painting notation (PSR) and mathematical notation are registered but do not yet have executable domain pipelines.
+- Notation engineering remains constrained and approval-gated; arbitrary generated code is not executed.
+- The agent is a deterministic research prototype, not an autonomous AGI system.
+
+## Architectural principle
+
+Notations, interpreters, implementations and mappings are many-to-many. Syntactic validity, declared semantics, semantic compatibility, operational execution and empirical evaluation are distinct. The hub records these distinctions rather than assuming that a valid notation guarantees a correct result.
+
+## License
+
+This project is distributed under the MIT License. See [LICENSE](LICENSE).
