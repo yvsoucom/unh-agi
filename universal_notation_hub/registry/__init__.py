@@ -1,1 +1,14 @@
-"""UNH-AGI research prototype. Copyright (c) 2026 Lican Huang. MIT License."""
+"""Resource registry interfaces for the UNH-AGI Universal Notation Hub."""
+from .resource_registry import (
+    AmbiguousResourceError,
+    RegistryError,
+    ResourceNotFoundError,
+    ResourceRegistry,
+)
+
+__all__ = [
+    "AmbiguousResourceError",
+    "RegistryError",
+    "ResourceNotFoundError",
+    "ResourceRegistry",
+]
