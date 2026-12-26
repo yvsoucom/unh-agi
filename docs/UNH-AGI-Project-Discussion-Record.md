@@ -141,3 +141,20 @@ Implementation paths:
 - `implementation_hub/domains/cross_domain/task_adapter.py`
 - `tests/test_dependency_graph.py`
 - `docs/UNH-AGI-Task-Decomposition-and-Dependency-Graph-Planner-Milestone-7.md`
+
+
+## Milestone 8 — Autonomous semantic task decomposition and adaptive planning
+
+The user requested investigation and implementation of goal-driven Layer 1 decomposition, capability discovery, dependency graph construction without hand-authored domain plans, and revision after failed or inadequate execution.
+
+The implementation adds `AutonomousTaskPlanner` as a reusable Layer 1 planning subsystem. It accepts an injected semantic decomposition provider, validates its proposed subtask graph through the shared dependency-graph abstraction, resolves capability/operation requirements against Layer 2 manifests, and rejects concrete resource IDs supplied by the semantic provider. Provider selection uses declared planning cost/quality metadata when available, with deterministic tie-breaking; these fields remain heuristics and are not represented as empirical measurements.
+
+Adaptive replanning passes bounded failure/evaluation feedback and the prior plan to the semantic provider, excludes the provider associated with the failed step, and validates/resolves the revised proposal. The planner returns a resolved graph but does not execute it; all real invocations remain subject to the Layer 3 Invocation Gateway and authorization checks.
+
+Implementation paths:
+- `intelligence_hub/planning/autonomous_planner.py`
+- `intelligence_hub/planning/__init__.py`
+- `tests/test_autonomous_planning.py`
+- `docs/UNH-AGI-Autonomous-Semantic-Task-Decomposition-Milestone-8.md`
+
+The semantic provider is injected rather than bundled. Consequently, this milestone establishes the orchestration contract and safety boundary, not autonomous semantic intelligence by itself. End-to-end execution of revised plans, true parallel dispatch, empirical provider calibration, and unfamiliar-task benchmarks remain future work.
