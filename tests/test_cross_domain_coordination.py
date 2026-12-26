@@ -3,6 +3,7 @@ import unittest
 from implementation_hub.domains.cross_domain.reference_environment import CrossDomainReferenceEnvironment
 from implementation_hub.domains.cross_domain.task_adapter import CalligraphyMusicTaskAdapter
 from intelligence_hub.orchestration.general_intelligence import GeneralIntelligenceHub
+from universal_notation_hub.gateway.invocation_gateway import AuthorizationDenied
 
 
 class CrossDomainCoordinationTests(unittest.TestCase):
@@ -40,11 +41,10 @@ class CrossDomainCoordinationTests(unittest.TestCase):
         self.assertEqual(result["outputs"]["music"]["source_text"], result["outputs"]["knowledge"]["text"])
 
     def test_missing_music_authorization_is_denied_by_gateway(self):
-        result = self.hub.run({
-            "task_type": "calligraphy_with_music", "title": "静夜思",
-        }, principal={"allowed_domains": ["domain.calligraphy"]})
-        self.assertFalse(result["success"])
-        self.assertEqual(result["failed_step"], "music")
+        with self.assertRaises(AuthorizationDenied):
+            self.hub.run({
+                "task_type": "calligraphy_with_music", "title": "静夜思",
+            }, principal={"allowed_domains": ["domain.calligraphy"]})
 
 
 if __name__ == "__main__":
