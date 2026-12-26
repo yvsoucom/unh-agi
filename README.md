@@ -12,11 +12,15 @@ The current repository contains a three-layer architecture, local reference work
 
 ## Architecture
 
-1. **Layer 1 — Intelligence Hub:** task interpretation and decomposition, dependency planning, orchestration, execution coordination, outcome evaluation, and bounded learning/reflection components.
-2. **Layer 2 — Universal Notation and Resource Hub:** notation and resource registration, versioned manifests, capability discovery, lifecycle/validation filtering, provenance, and route resolution.
-3. **Layer 3 — Interpretation and Implementation Hub:** specialist interpreters and implementations, reached through the policy-enforcing Invocation Gateway.
+UNH-AGI has three principal functional hubs. They are architectural responsibilities, not necessarily separate physical deployments.
 
-The layers have distinct responsibilities. In particular, Layer 2 discovery is not authorization, and a valid notation or successful invocation is not proof that the user's goal was achieved.
+1. **Layer 1 — General Intelligence Hub:** understands user input and intent; formalizes tasks; identifies relevant domains; discovers, evaluates, and matches domain-specific notation systems; authors task-specific notation instances; develops or evolves notation systems when representational gaps exist; decomposes tasks, plans dependencies, coordinates execution, and evaluates outcomes.
+2. **Layer 2 — Universal Notation and Resource Hub:** provides shared infrastructure for notation-system definitions and versions, notation instances and references, knowledge, resource manifests, capability descriptions, mappings, compatibility, validation, provenance, lifecycle management, and route resolution.
+3. **Layer 3 — Interpretation and Implementation Hub:** interprets and implements validated notation representations through specialist composers, interpreters, runtimes, tools, and services to produce outputs and real or computational outcomes.
+
+**Important distinction:** task-specific notation authoring creates an instance using an existing notation system. Notation-system development creates, extends, or evolves the representational system itself. Layer 1 performs the intellectual work and proposes changes; Layer 2 provides controlled registration, validation, versioning, and publication; Layer 3 supplies compatible interpretation and implementation. The Invocation Gateway remains the controlled, policy-enforcing execution boundary.
+
+The layers have distinct responsibilities and need not be deployed as three separate servers. Layer 2 discovery is not authorization, and a valid notation or successful invocation is not proof that the user's goal was achieved.
 
 ## Current implementation
 
@@ -26,11 +30,11 @@ The layers have distinct responsibilities. In particular, Layer 2 discovery is n
 - **Layer 3 Invocation Gateway:** checks request structure, resource and operation eligibility, schema identifiers, and caller authorization. It fails closed when an authorizer or trusted transport is not configured. Transport is injected; the repository does not provide a general-purpose network client.
 - **Calligraphy reference domain:** a local CWSR-Lite pipeline for text lookup, score composition, validation, and SVG text-layout rendering.
 - **Cross-domain reference workflow:** coordinates Calligraphy with symbolic Music events through separately registered resources and the shared gateway.
-- **General Intelligence Hub orchestration:** domain adapters declare capability and operation requirements; the hub resolves providers through Layer 2 and dispatches through Layer 3.
+- **General Intelligence Hub orchestration baseline:** domain adapters declare capability and operation requirements; the current hub resolves providers through Layer 2 and dispatches through Layer 3. This is a bounded orchestration baseline, not yet a complete general-purpose input-understanding and notation-development capability.
 
-### Layer 1 planning and improvement components
+### Layer 1 General Intelligence Hub: current components and gaps
 
-The following components have been added as modular capabilities. Their presence does not by itself mean that every component is wired into every runnable workflow:
+The repository contains modular planning, learning, reasoning, and meta-evaluation capabilities. Their presence does not mean that the complete General Intelligence lifecycle—general user-input understanding, domain identification, notation matching and authoring, and notation-system development—is already implemented or integrated into every runnable workflow:
 
 - **Milestone 7 — Dependency-graph planning:** validates task graphs, detects cycles and invalid dependencies, and identifies parallel-ready batches.
 - **Milestone 8 — Autonomous semantic planning:** accepts an injected decomposition provider, validates its proposed graph, resolves capability requirements against eligible Layer 2 resources, and supports bounded replanning.
@@ -84,7 +88,8 @@ python -m unittest tests.test_milestone_13_metacognition -v
 
 ## Important design and research boundaries
 
-- The current task intake and reference adapters are deterministic and narrow; they are not general natural-language understanding.
+- The current task intake and reference adapters are deterministic and narrow; they are not general natural-language understanding, broad domain identification, or robust notation-system matching.
+- General-purpose notation-system authoring, autonomous notation-system development/evolution, and a governed end-to-end lifecycle for publishing newly developed notation systems remain architectural goals, not completed capabilities.
 - Semantic task decomposition requires an injected provider. No foundation model is bundled as the autonomous planner.
 - Resource capability matching and experience/knowledge retrieval are currently deterministic or lexical, not deep semantic understanding.
 - Provider planning metadata and meta-reasoning scores are heuristics, not empirically calibrated measures.
