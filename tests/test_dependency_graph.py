@@ -15,7 +15,7 @@ class DependencyGraphTests(unittest.TestCase):
             {"step_id": "music", "depends_on": ["knowledge", "compose", "validate"]},
         ])
         self.assertEqual(graph.schedule.batches,
-                         (("knowledge",), ("compose",), ("validate",), ("music", "render")))
+                         (("knowledge",), ("compose",), ("validate",), ("render", "music")))
 
     def test_unknown_dependency_rejected(self):
         with self.assertRaises(DependencyGraphError):
