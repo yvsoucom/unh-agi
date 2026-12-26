@@ -53,13 +53,13 @@ Non-objectives for this specification:
 
 ## 2. High-level architecture
 
-The architecture has three principal functional layers. A multimodal user interface is an entry point. Domain Development and Evolution (AD-CDE), safety, evaluation, observability, and governance are cross-cutting capabilities rather than additional principal layers.
+The architecture has three principal functional layers implemented as responsibilities within the UNH-AGI system. UNH-AGI is intended to perform work across all three layers using its own internal components and resources; it can also connect to and invoke independently developed projects through hub interfaces. A hub is an integration/discovery mechanism for external projects and resources, not a separate layer and not a mandatory external dependency for every operation. A multimodal user interface is an entry point. Domain Development and Evolution (AD-CDE), safety, evaluation, observability, and governance are cross-cutting capabilities rather than additional principal layers.
 
-### 2.1 Layer 1 — General Intelligence Hub
+### 2.1 Layer 1 — General Intelligence
 
 **Purpose:** Understand user input and intent, understand and formalize tasks, identify relevant domains, discover and select suitable domain-specific notation systems, author task representations, develop or evolve notation systems when needed, plan work, coordinate execution, and evaluate outcomes.
 
-The General Intelligence Hub is the system's domain-independent intelligence. It is not merely a task planner or workflow orchestrator. It is responsible for deciding what a user is asking, what problem must be solved, which representational capabilities are appropriate, and whether existing notation systems are sufficient.
+Layer 1 is the system's domain-independent intelligence. It is not merely a task planner or workflow orchestrator. It is responsible for deciding what a user is asking, what problem must be solved, which representational capabilities are appropriate, and whether existing notation systems are sufficient.
 
 Core responsibilities and components:
 
@@ -75,7 +75,7 @@ Core responsibilities and components:
 
 The distinction between notation authoring and notation-system development is normative: **authoring** creates a task-specific instance using an existing system; **system development** creates or changes the representational system itself. Layer 1 MUST NOT treat discovery as proof of trust, compatibility as authorization, or execution success as proof of goal achievement. It MUST use Layer 2 validation and the Layer 3 authorization boundary before operational execution.
 
-### 2.2 Layer 2 — Universal Notation and Resource Hub
+### 2.2 Layer 2 — Universal Notation and Resource Infrastructure
 
 **Purpose:** Provide the shared, universal infrastructure through which notation systems, notation instances, knowledge, capabilities, and implementation resources can be described, registered, versioned, discovered, related, validated, and resolved.
 
@@ -94,7 +94,7 @@ Core components:
 
 Layer 2 is the common infrastructure and source of discoverable resource metadata; it is not the intelligence that decides what the user means or independently authors new notation systems. It does not itself authorize or execute resources. It may store metadata and references while resource content and implementations remain hosted elsewhere. Layer 1 may propose new or revised notation systems; publication, versioning, validation, and lifecycle management occur through controlled Layer 2 processes.
 
-### 2.3 Layer 3 — Interpretation and Implementation Hub
+### 2.3 Layer 3 — Interpretation and Implementation
 
 **Purpose:** Interpret and validate task representations expressed in notation systems, then implement them through compatible specialist capabilities to produce computational or real-world outcomes.
 
@@ -111,6 +111,19 @@ Core components:
 - Outcome Evaluator and result/artifact delivery.
 
 Layer 3 provides the operational means to interpret, transform, implement, and execute representations. It MUST distinguish successful dispatch from successful execution and from an outcome that satisfies the user's intent. All controlled invocation remains subject to the Invocation Gateway and its authorization, policy, and trusted-transport requirements.
+
+### 2.5 Internal capabilities and external project integration
+
+The three layers describe what UNH-AGI does, not which external services it must call. A conforming UNH-AGI deployment SHOULD be able to perform supported Layer 1, Layer 2, and Layer 3 functions with components and resources available within its own project/deployment. It MAY also extend its capabilities by connecting to independent specialist projects, services, or other UNH-AGI deployments.
+
+Hub interfaces provide the integration mechanism:
+
+- **Discovery/registry hubs** expose project and resource manifests, domains, capabilities, notation support, versions, validation evidence, and invocation contracts.
+- **Notation hubs** expose notation-system definitions, mappings, schemas, and version/compatibility information.
+- **Capability or implementation hubs** expose specialist composers, interpreters, tools, models, services, and runtime capabilities.
+- **Invocation interfaces** allow an authorized caller to request a declared operation from a remote or separately deployed project.
+
+An external project is treated as a resource provider, not as a replacement for one of UNH-AGI's three layers. Layer 1 decides whether an external capability is relevant; Layer 2 discovers and resolves its declared metadata and compatibility; Layer 3, through the Invocation Gateway, performs controlled interpretation/invocation. External resources remain subject to provenance, validation, trust, authorization, and execution policy. If a suitable internal capability is available, the system MAY use it without contacting an external project. The architecture does not require every task to use remote hubs.
 
 ### 2.4 Cross-cutting capabilities
 
