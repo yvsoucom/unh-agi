@@ -14,7 +14,7 @@ The current repository contains a three-layer architecture, local reference work
 
 UNH-AGI is one system containing three principal functional layers. The project itself can provide capabilities across all three layers; they are not three external hubs that UNH-AGI must depend on. The layers may be implemented internally, while hub interfaces provide a way to discover and invoke capabilities offered by other independent projects.
 
-1. **Layer 1 — General Intelligence:** understands user input and intent; formalizes tasks; identifies relevant domains; discovers, evaluates, and matches domain-specific notation systems; authors task-specific notation instances; develops or evolves notation systems when representational gaps exist; decomposes tasks, plans dependencies, coordinates execution, and evaluates outcomes.
+1. **Layer 1 — General Intelligence: User Task Understanding, Notation System Development and Reasoning:** understands the user's request, intent, goals, requirements, and constraints; formalizes tasks; identifies relevant domains; discovers, evaluates, and matches domain-specific notation systems; authors task-specific notation instances; develops or evolves notation systems when representational gaps exist; reasons about tasks, decomposes them, plans dependencies, coordinates execution, and evaluates outcomes against the user's intent.
 2. **Layer 2 — Universal Notation and Resource Infrastructure:** provides shared infrastructure for notation-system definitions and versions, notation instances and references, knowledge, resource manifests, capability descriptions, mappings, compatibility, validation, provenance, lifecycle management, and route resolution.
 3. **Layer 3 — Interpretation and Implementation:** interprets and implements validated notation representations through specialist composers, interpreters, runtimes, tools, and services to produce outputs and real or computational outcomes.
 
@@ -34,7 +34,7 @@ The layers have distinct responsibilities but do not have to be separate servers
 
 ### Layer 1 General Intelligence: current components and gaps
 
-The repository contains modular planning, learning, reasoning, and meta-evaluation capabilities. Their presence does not mean that the complete General Intelligence lifecycle—general user-input understanding, domain identification, notation matching and authoring, and notation-system development—is already implemented or integrated into every runnable workflow:
+The repository contains modular planning, learning, reasoning, and meta-evaluation capabilities. Their presence does not mean that the complete General Intelligence lifecycle—general user-task understanding, domain identification, notation matching and authoring, and notation-system development—is already implemented or integrated into every runnable workflow:
 
 - **Milestone 7 — Dependency-graph planning:** validates task graphs, detects cycles and invalid dependencies, and identifies parallel-ready batches.
 - **Milestone 8 — Autonomous semantic planning:** accepts an injected decomposition provider, validates its proposed graph, resolves capability requirements against eligible Layer 2 resources, and supports bounded replanning.
