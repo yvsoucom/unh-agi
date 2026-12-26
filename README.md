@@ -1,4 +1,4 @@
-# UNH-AGI v0.6.0
+# UNH-AGI v0.6.1
 
 **Author:** Lican Huang  
 **License:** MIT License  
@@ -9,6 +9,12 @@ UNH-AGI is a local research prototype for investigating the Universal Notation H
 1. **Intelligence Hub (Layer 1):** task discovery, planning, orchestration, constrained notation engineering and feedback.
 2. **Universal Notation Hub (Layer 2):** notation registration, repositories, validation, mappings, capability discovery, versioning and provenance.
 3. **Interpretation and Implementation Hub (Layer 3):** notation interpreters, domain implementations, execution dispatch and evaluation.
+
+## New in v0.6.1
+
+- **Dependency-aware parallel execution:** Layer 1 schedules independent ready steps concurrently with a configurable worker limit.
+- **Self-correcting recovery:** bounded failure/evaluation replanning can preserve unchanged completed outputs using step/input fingerprints.
+- **Safe retries:** retries require both gateway-reported retryability and manifest-declared idempotency; all calls remain behind Layer 3 authorization.
 
 ## New in v0.6
 
@@ -132,4 +138,17 @@ Run the focused tests with:
 
 ```bash
 python -m unittest tests.test_autonomous_planning -v
+```
+
+
+## Autonomous execution, parallel scheduling and recovery (Milestone 9)
+
+Layer 1 now provides `AutonomousPlanExecutor` to execute a resolved DAG in parallel-ready batches, enforce dependency completion, and invoke every resource through the Layer 3 Invocation Gateway. Retries require both an explicitly retryable gateway result and an idempotent operation declaration. Bounded replanning can respond to failed steps or inadequate goal evaluation and reuses completed outputs only when the step definition and constructed input are unchanged. No automatic rollback or compensation is claimed; those require domain-specific mechanisms.
+
+See [Milestone 9](docs/UNH-AGI-Autonomous-Execution-Parallel-Scheduling-Recovery-Milestone-9.md) and [autonomous execution tests](tests/test_autonomous_execution.py).
+
+Run the focused tests with:
+
+```bash
+python -m unittest tests.test_autonomous_execution -v
 ```

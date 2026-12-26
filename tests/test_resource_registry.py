@@ -1,4 +1,5 @@
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 import unittest
 from pathlib import Path
 
@@ -69,6 +70,21 @@ class ResourceRegistryTests(unittest.TestCase):
         with ResourceRegistry() as registry:
             with self.assertRaises(RegistryError):
                 registry.register(manifest(endpoint="https://user:secret@service.example/run"))
+
+    def test_concurrent_registry_reads_are_thread_safe(self):
+        with ResourceRegistry() as registry:
+            registry.register(manifest())
+            def read(index):
+                if index % 3 == 0:
+                    return registry.get("demo.renderer", "1.0.0")["resource_id"]
+                if index % 3 == 1:
+                    return registry.resolve("demo.renderer", "1.0.0")["operations"][0]
+                return len(registry.search({"required_capabilities": ["render"]}))
+            with ThreadPoolExecutor(max_workers=8) as pool:
+                results = list(pool.map(read, range(64)))
+            self.assertEqual(results[0], "demo.renderer")
+            self.assertEqual(results[1], "render")
+            self.assertEqual(results[2], 1)
 
     def test_conflicting_duplicate_requires_explicit_replace(self):
         with ResourceRegistry() as registry:
