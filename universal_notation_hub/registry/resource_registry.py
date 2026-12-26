@@ -10,6 +10,7 @@ import json
 import re
 import sqlite3
 from pathlib import Path
+from urllib.parse import urlsplit
 from typing import Any, Iterable, Optional
 
 
@@ -82,8 +83,10 @@ class ResourceRegistry:
         if not isinstance(manifest["invocation"], dict) or not manifest["invocation"].get("protocol"):
             raise RegistryError("invocation.protocol is required")
         endpoint = manifest["invocation"].get("endpoint_ref")
-        if isinstance(endpoint, str) and re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*://[^/]*:[^/@]+@", endpoint):
-            raise RegistryError("Credentials must not be embedded in endpoint_ref")
+        if isinstance(endpoint, str) and "://" in endpoint:
+            parsed = urlsplit(endpoint)
+            if parsed.username is not None or parsed.password is not None:
+                raise RegistryError("Credentials must not be embedded in endpoint_ref")
         if not isinstance(manifest["validation"], dict) or "status" not in manifest["validation"]:
             raise RegistryError("validation.status is required")
 
