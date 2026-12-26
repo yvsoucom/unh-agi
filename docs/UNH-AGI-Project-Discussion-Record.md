@@ -183,3 +183,214 @@ The tests cover concurrent independent work, dependency scheduling, safe retry c
 ## Release version correction — Milestone 9
 
 The user clarified that the project remains on the `0.6.x` release line and that the Milestone 9 increment must be versioned as `0.6.1`, not `0.7.0`. Accordingly, the Milestone 9 branch updates the README release heading, `pyproject.toml`, and `VERSION` to `0.6.1`. Milestone 8 remains `0.6.0`; Milestone 9 is a patch increment over it. The project pull requests are integrated into the repository's existing default branch, `master` (the open PRs were already targeting `master`; no separate `main` branch is assumed).
+
+
+## Development workflow decision — use `dev-0.6`
+
+The user directed that ongoing development from this point forward should take place on one long-lived branch, `dev-0.6`, rather than creating a new branch for every milestone. The branch was created from the integrated `master` baseline at v0.6.1. Future 0.6-series milestone work should be committed directly to `dev-0.6`; integrate to `master` only when the user requests a release/integration. Do not create per-milestone branches unless explicitly requested.
+
+## Milestone 10 — Autonomous Learning, Experience Memory and Strategic Self-Improvement
+
+The user requested implementation of Milestone 10 and asked to save this discussion. Work was performed directly on `dev-0.6`, keeping the stable release baseline at v0.6.1.
+
+Implemented:
+- `intelligence_hub/learning/experience_memory.py`: thread-safe SQLite experience store; append-only compact run records; goal/plan fingerprints; domain, strategy, tags, outcome, evaluation, step and replan metadata; aggregate strategy statistics; persisted proposals and review decisions.
+- `intelligence_hub/learning/strategic_learner.py`: minimum-sample and observed-gap thresholds; descriptive comparison of strategy outcomes; creates proposals for controlled held-out experiments; does not claim causal learning.
+- `intelligence_hub/learning/__init__.py`: public exports.
+- `intelligence_hub/execution/autonomous_executor.py`: optional experience-memory integration records terminal success/failure outcomes; memory write errors are reported separately and do not invalidate execution.
+- `tests/test_experience_memory.py`: privacy boundary, statistics, evidence thresholds, explicit review, and concurrent writes.
+- `tests/test_autonomous_learning_integration.py`: optional executor-memory integration.
+- `docs/UNH-AGI-Autonomous-Learning-Experience-Memory-Strategic-Self-Improvement-Milestone-10.md`: design, API, tests, boundaries and acceptance criteria.
+- `README.md`: development branch and Milestone 10 summary.
+
+Safety and research boundaries:
+- Raw goals/prompts, operation inputs, outputs, credentials and artifact contents are not persisted by the experience memory; goal and plan fingerprints are stored instead.
+- Strategy comparisons are observational associations and may be confounded.
+- Proposals require explicit human review. Approval records the decision but does not deploy or apply a policy/code change.
+- No model-weight training, autonomous code modification, automatic provider promotion, permission changes, or unsupervised production rollout is claimed.
+- Tests were added but have not been run in this environment.
+
+The intended controlled loop is: execute → record compact evidence → aggregate outcomes → propose a bounded experiment → human review. Stable release version remains 0.6.1; Milestone 10 development is on `dev-0.6`.
+
+
+## Milestone 11 — Autonomous Knowledge Acquisition, Semantic Experience Retrieval and Cross-Domain Transfer Learning
+
+The user requested implementation of Milestone 11 and asked that this discussion be saved. Work was performed directly on the long-lived `dev-0.6` branch. Stable release baseline remains v0.6.1; no release version bump, milestone branch, or pull request was created.
+
+Implemented:
+- `intelligence_hub/learning/knowledge_acquisition.py`: local SQLite provenance ledger for caller-supplied knowledge candidates. Mandatory title/content/source URI/source type/license, SHA-256 content digest, domain/tags, pending-review quarantine, explicit approve/reject decision with reviewer/rationale, and approved-only search.
+- `intelligence_hub/learning/semantic_retrieval.py`: deterministic explainable token-set Jaccard retrieval over approved knowledge and compact experience records; supports domain and successful-only filters.
+- `intelligence_hub/learning/cross_domain_transfer.py`: proposes source-domain strategies when minimum successful samples, shared explicit task tags and observed success thresholds are met. Recommendations require target-domain validation.
+- `intelligence_hub/learning/__init__.py`: exports Milestone 11 public APIs.
+- `tests/test_milestone_11_learning.py`: provenance, quarantine/review, approved-only retrieval, experience ranking, cross-domain transfer and evidence-threshold tests.
+- `docs/UNH-AGI-Autonomous-Knowledge-Acquisition-Semantic-Retrieval-Cross-Domain-Transfer-Milestone-11.md`: architecture, APIs, safety boundaries and next research steps.
+- `README.md`: Milestone 11 summary and test reference.
+
+Research and safety boundaries:
+- Knowledge intake accepts content supplied by a caller; it does not autonomously crawl the web or independently verify source authenticity, license claims or factual correctness.
+- Candidate material remains quarantined until an explicit review. Approved content remains data, not executable instructions.
+- Semantic retrieval uses deterministic token overlap, not embeddings or deep semantic understanding.
+- Cross-domain tag overlap is a heuristic, not proof of semantic equivalence or transferability.
+- Transfer recommendations require held-out target-domain evaluation and do not change planner behavior, provider ranking, permissions or policy.
+- Layer 2 validation and Layer 3 gateway authorization remain mandatory.
+- Tests were added but have not been executed in this environment.
+
+Intended learning flow now becomes: acquire with provenance → quarantine and review → retrieve relevant knowledge/experience → propose cross-domain strategy candidates → validate on target-domain tasks → human-governed adoption.
+
+
+## Milestone 12 — Autonomous Reasoning, Hypothesis Generation, Experiment Design and Scientific Discovery
+
+The user requested implementation of Milestone 12 and asked that this discussion be saved. Work was performed directly on the persistent `dev-0.6` branch. Stable release baseline remains v0.6.1; no milestone branch, release bump, pull request or merge was created.
+
+Implemented:
+- `intelligence_hub/reasoning/scientific_discovery.py`: `ScientificDiscoveryWorkbench`, a SQLite-backed research workbench that analyzes Milestone 10 strategy outcome statistics and proposes explicitly unvalidated comparative hypotheses. Hypotheses include null/alternative statements, observed descriptive differences and confounders. Caller-supplied candidate factors can create exploratory hypotheses.
+- Experiment design requires distinct control/treatment arms, primary metric, predeclared success criterion, sample size and an assignment strategy. Protocols are persisted as drafts with execution disabled.
+- Explicit reviewer decision is required before aggregate results can be recorded. Result recording validates counts and stores descriptive success rates/difference; it does not calculate statistical significance or infer causality.
+- `intelligence_hub/reasoning/__init__.py`: public exports.
+- `tests/test_milestone_12_scientific_discovery.py`: hypothesis generation, protocol validation, review gating, aggregate result recording and invalid-count tests.
+- `docs/UNH-AGI-Autonomous-Reasoning-Hypothesis-Generation-Experiment-Design-Scientific-Discovery-Milestone-12.md`: architecture, API, boundaries and future work.
+- `README.md`: Milestone 12 summary and test command.
+
+Scientific integrity and safety boundaries:
+- Hypotheses are candidates, not established facts or discoveries.
+- Observed strategy rates are descriptive and may be confounded by task mix, difficulty, provider availability and selection effects.
+- The workbench designs protocols but does not run experiments, randomize participants, recruit subjects or interact with external systems.
+- Approval is a recorded human review, not operational authorization.
+- Aggregate rate differences do not establish statistical significance or causality; validated analysis methods and adequate study design remain future work.
+- Real experiments must independently satisfy applicable ethical, legal, privacy and safety requirements.
+- Layer 2 validation and Layer 3 gateway authorization remain mandatory for any future operational execution.
+- Tests were added but have not been executed in this environment.
+
+Intended workflow: retrieve evidence → generate falsifiable hypotheses → pre-register control/treatment design → human review → separately authorized experiment → record aggregate results → evaluate reproducibility and limitations.
+
+
+## Milestone 13 — Autonomous Meta-Reasoning, Cognitive Architecture, Self-Evaluation and Recursive Intelligence Improvement
+
+The user approved Milestone 13 and requested implementation plus preservation of this discussion. Work was performed directly on the persistent `dev-0.6` branch. The stable release baseline remains v0.6.1; no release bump, milestone branch, pull request or merge was created.
+
+Implemented:
+- `intelligence_hub/metacognition/cognitive_architecture.py`: `CognitiveArchitecture` and `MetaReasoningError`. The assessment layer accepts a goal, plan and execution result and evaluates dependency graph integrity, trace reliability, goal-evaluation coverage and replanning overhead.
+- The output includes separate heuristic dimensions, a transparent aggregate score, findings, bounded reflection depth, recommended next steps and explicit limitations.
+- Optional injected collaborators connect Milestone 10 experience retrieval/strategic analysis, Milestone 11 approved-knowledge retrieval, and Milestone 12 hypothesis generation. Collaborator errors are isolated and surfaced as diagnostics.
+- A SQLite review journal stores only domain, fingerprints, score/status, compact findings/recommendations and reflection depth. Raw goals/prompts, plans, execution outputs, credentials and artifacts are not persisted.
+- `intelligence_hub/metacognition/__init__.py`: public exports.
+- `tests/test_milestone_13_metacognition.py`: successful episode assessment, cycle detection, missing evaluation, invalid input and journal privacy tests.
+- `docs/UNH-AGI-Autonomous-Meta-Reasoning-Cognitive-Architecture-Self-Evaluation-Milestone-13.md`: design, API example, boundaries and next research steps.
+- `README.md`: Milestone 13 architecture summary and focused test command.
+
+Architecture and safety boundaries:
+- This is a meta-evaluation and reflection layer, not a self-modifying agent. It does not change plans, code, policies, model weights, provider rankings, resource manifests, permissions or authorization rules.
+- Reflection is bounded (configured maximum depth 0–5) and diagnostic; recommendations are not executed automatically.
+- The scores are transparent heuristic diagnostics, not calibrated measures of intelligence or reasoning quality.
+- A successful execution trace does not establish semantic correctness, factuality, safety or user satisfaction.
+- Retrieved content and historical correlations remain fallible; similarity is not truth and observational strategy rates do not establish causality.
+- Any later operational execution remains subject to Layer 2 validation and Layer 3 Invocation Gateway authorization.
+- Tests were added but have not been executed in this environment.
+
+The intended integrated loop is: plan → execute through the authorized gateway → evaluate task outcome → inspect reasoning and execution evidence → retrieve relevant approved knowledge/experience → formulate bounded recommendations or hypotheses → human review and separately authorized validation. Recursive improvement remains advisory until supported by independent benchmarks, reproducible experiments and explicit governance.
+
+
+## Development priority decision — make UNH-AGI operational before adding more intelligence milestones
+
+The user questioned whether the proposed Milestone 14 (Autonomous Cognitive Strategy Selection, Adaptive Reasoning and Benchmark-Driven Intelligence Optimization) is necessary now. The decision is **to defer Milestone 14 and other nonessential intelligence expansion**. The immediate objective is to make the existing UNH-AGI prototype work as one integrated, reproducible system before pursuing further intelligence improvements.
+
+The next development work should prioritize, in order:
+
+1. **Architecture integration:** verify and connect the existing Layer 1 Intelligence Hub, Layer 2 Universal Notation/Resource Hub, and Layer 3 Invocation Gateway/implementation components. Ensure the Milestones 7–13 capabilities are integrated where useful rather than remaining isolated modules.
+2. **End-to-end task lifecycle:** demonstrate the complete path from user task intake through decomposition, dependency planning, Layer 2 capability/resource discovery and validation, Layer 3 authorization and invocation, execution/recovery, and goal-level evaluation/result delivery.
+3. **Reliability and correctness:** identify and fix integration defects, inconsistent contracts, configuration and persistence issues, error handling gaps, and recovery edge cases. Preserve fail-closed authorization and mandatory Layer 2 validation.
+4. **Execute and repair tests:** run the existing test suite, distinguish failures from environment/setup problems, fix regressions, and add meaningful integration and end-to-end coverage. Do not report tests as passing unless they were actually executed successfully.
+5. **Working demonstrations:** establish reproducible end-to-end demonstrations for Calligraphy and the existing cross-domain workflow, then evaluate at least one unfamiliar task to expose generality limits.
+6. **Reproducible setup and documentation:** document dependencies, installation, configuration, startup, example tasks, expected outputs, and troubleshooting so another developer can run the prototype reliably.
+
+Milestone 14 is not cancelled as a research direction; it is deferred until the current architecture has demonstrated reliable integrated operation and benchmarkable end-to-end behavior. Further autonomous learning, strategy optimization, recursive self-improvement, and other advanced intelligence features should be justified by observed system needs rather than added merely as new milestones.
+
+The agreed development principle is: **make the existing UNH-AGI work first; verify it end to end; improve intelligence only after operational foundations are demonstrated.** Continue development on the persistent `dev-0.6` branch. Keep the stable release baseline at v0.6.1, and do not create a release, pull request, merge, or version bump unless the user explicitly requests it.
+
+## Follow-up decision — document and proceed with operational integration
+
+After agreeing to defer Milestone 14, the user confirmed that the README should be updated and this discussion saved. The README now records operational integration and verification as the immediate development priority.
+
+The next work should begin with a repository and test-baseline audit before making further code changes. Inspect the current package structure, entry points, configuration and persistence contracts, existing tests, and documented run commands. Run the available tests where the environment permits, record actual outcomes, and distinguish code failures from setup or environment failures. Use those findings to identify the smallest necessary integration fixes and add end-to-end coverage.
+
+The operational acceptance path remains: task intake → Layer 1 decomposition and dependency planning → Layer 2 capability/resource discovery and validation → Layer 3 authorization and invocation → execution/recovery → goal-level evaluation and result delivery. Establish reproducible Calligraphy and cross-domain demonstrations, then use an unfamiliar task to identify limits. Improve setup and troubleshooting documentation as needed.
+
+No Milestone 14 implementation, code changes, release, pull request, merge, or version bump was authorized by this discussion. Continue on `dev-0.6`; retain v0.6.1 as the stable release baseline. Preserve mandatory Layer 2 validation and fail-closed Layer 3 authorization, and never claim tests pass unless they have actually run successfully.
+
+The agreed principle remains: **make the existing UNH-AGI work first; verify it end to end; improve intelligence only after operational foundations are demonstrated.**
+
+## README consistency review — clarify v0.5 history and current implementation status
+
+The user identified that the root README's v0.5 section was confusing and requested a careful update consistent with the recorded design decisions and implemented code. The root README was rewritten to distinguish the current v0.6.1 baseline, historical v0.5 route optimization, the three-layer architecture, reference workflows, and the modular Milestones 7–13 components.
+
+The revised README makes these distinctions explicit:
+
+1. **v0.5 is historical:** quality-aware notation-mapping route selection is described as an earlier capability based on declared reliability, semantic-loss, and execution-cost metadata—not as a new/current release feature or empirically calibrated optimization.
+2. **Core architecture:** Layer 1 plans and coordinates; Layer 2 registers, validates, discovers, and resolves resources but does not authorize or execute them; Layer 3 invocation remains behind the fail-closed Invocation Gateway and explicitly injected authorization/transport adapters.
+3. **Reference demonstrations vs. modular milestones:** the existing CLI commands are described as deterministic demonstrations assembled by `unh_setup.py`. The README explicitly avoids implying that all Milestones 7–13 are already integrated into one autonomous runtime.
+4. **Milestones 7–13:** the README summarizes dependency planning, injected-provider semantic planning, bounded execution/recovery, experience memory, reviewed knowledge intake and lexical retrieval, scientific-discovery protocols, and advisory meta-reasoning with their important limitations.
+5. **Verification honesty:** test commands are documented, but no claim is made that the complete suite currently passes. A fresh baseline must be run in the target environment.
+6. **Research boundaries:** deterministic/narrow adapters, heuristic metadata, lexical retrieval, caller-supplied knowledge, human review, symbolic-only Music, SVG text-layout Calligraphy rendering, and mandatory Layer 2/Layer 3 controls are stated plainly.
+7. **Development direction:** Milestone 14 remains deferred while operational integration, end-to-end testing, reproducible demonstrations, unfamiliar-task evaluation, and setup documentation take priority.
+
+The README retains the stable v0.6.1 release baseline and the persistent `dev-0.6` workflow. No source-code behavior, version, release, pull request, or merge was changed as part of this documentation correction.
+
+## Architecture clarification — General Intelligence Hub and the notation lifecycle
+
+The user confirmed that the three architectural layers should be described explicitly as **hubs**, and clarified the intended scope of Layer 1. The agreed terminology for the architecture description is:
+
+1. **Layer 1 — General Intelligence Hub**
+2. **Layer 2 — Universal Notation and Resource Hub**
+3. **Layer 3 — Interpretation and Implementation Hub**
+
+These are functional hubs and do not imply that each must be deployed as a separate physical server or process.
+
+### Layer 1: General Intelligence Hub
+
+Layer 1 is broader than task planning or orchestration. Its responsibilities include the full intellectual path from user input to a formal, representable and solvable task:
+
+- Understand natural-language, structured, multimodal and file-based user input; extract intent, goals, context, constraints, preferences and expected outcomes; ask for clarification when necessary.
+- Understand and formalize the task, including scope, requirements, assumptions and success criteria.
+- Identify the relevant specialist domain or combination of domains, including interdisciplinary dependencies.
+- Discover and evaluate available domain-specific notation systems through Layer 2; match notation systems to the task based on expressive adequacy, semantics, versions, constraints, compatibility and available implementations.
+- Author task-specific notation instances using existing notation systems.
+- Detect representational gaps and propose, author, extend or evolve notation-system definitions when existing systems are inadequate.
+- Decompose tasks, construct dependency graphs, identify parallel opportunities and alternatives, coordinate execution through the controlled Layer 3 boundary, and evaluate outcomes.
+- Use reasoning, learning and meta-reasoning to improve task understanding, notation selection, planning and problem-solving under appropriate governance.
+
+### Distinguish notation instances from notation systems
+
+Two activities must remain conceptually separate:
+
+- **Task-specific notation authoring** creates a particular representation or instance using an existing notation system.
+- **Notation-system development/evolution** creates or changes the underlying representational system, such as its grammar, semantics, constraints, mappings or version.
+
+Layer 1 performs the intellectual analysis and authors proposals. Layer 2 provides controlled registration, validation, versioning, provenance, lifecycle management and publication. Layer 3 provides compatible composers, interpreters, runtimes and implementations. A proposed notation system must not become trusted or operational merely because Layer 1 generated it; validation and governance remain necessary.
+
+### Hub boundaries and current implementation status
+
+Layer 2 is shared notation and resource infrastructure, not the component that understands user intent or independently decides how to solve a task. Layer 3 supplies interpretation and implementation capabilities, while the Invocation Gateway remains the policy-enforcing authorization and execution boundary.
+
+This clarification records the intended architecture. It does not claim that the current prototype already has general multimodal understanding, robust domain inference, general notation-system authoring/evolution, or a fully integrated end-to-end lifecycle. Existing deterministic adapters and modular Milestones 7–13 remain bounded implementation capabilities. Development continues on dev-0.6; v0.6.1 remains the stable release baseline. No source-code behavior, release, pull request, merge or version bump is authorized by this documentation update.
+
+## Architecture clarification — three internal layers, with hubs for external project integration
+
+The user clarified that the three layers should not be titled as three separate “hubs.” The three layers describe the capabilities and responsibilities of UNH-AGI itself:
+
+1. **Layer 1 — General Intelligence**
+2. **Layer 2 — Universal Notation and Resource Infrastructure**
+3. **Layer 3 — Interpretation and Implementation**
+
+UNH-AGI is intended to perform functions across all three layers using components and resources within its own project/deployment. The architecture does not require it to depend on three external hubs or to outsource a layer.
+
+The word **hub** instead describes an integration/discovery mechanism through which UNH-AGI can connect to other independent projects and invoke their capabilities. Examples include notation hubs, resource registries, specialist capability hubs, and implementation/service hubs. Such external projects are resource providers, not replacements for UNH-AGI's own layers.
+
+The intended interaction is:
+
+- Layer 1 understands the user task and decides which capabilities are needed, whether internal or external.
+- Layer 2 discovers and resolves notation systems, resources, capabilities, versions, compatibility, provenance, and validation information. It can use internal registries and connect to external registries/hubs.
+- Layer 3 interprets and implements the selected representations using internal implementations or authorized external project resources. Invocation of external resources passes through the controlled Invocation Gateway and its authorization and policy checks.
+
+The system should prefer a suitable internal capability when available, but may use an external project when it provides a suitable capability or resource. External discovery does not imply trust or permission to execute. Validation, provenance, compatibility, authorization, and execution controls remain mandatory.
+
+This is an architectural clarification, not a claim that general-purpose external federation or every internal three-layer capability is already fully implemented. Existing implementation limitations remain as documented. Development remains on the dev-0.6 branch; stable release baseline remains v0.6.1. No source-code behavior, release, pull request, merge, or version bump is authorized by this clarification.

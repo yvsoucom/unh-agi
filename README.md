@@ -1,40 +1,54 @@
 # UNH-AGI v0.6.1
 
 **Author:** Lican Huang  
-**License:** MIT License  
+**License:** MIT  
 **Copyright:** (c) 2026 Lican Huang
 
-UNH-AGI is a local research prototype for investigating the Universal Notation Hypothesis. It uses three cooperating hubs:
+UNH-AGI is a local research prototype for investigating the **Universal Notation Hypothesis**: whether a general intelligence architecture can coordinate knowledge, notations, interpreters, implementations, and tools through explicit, validated representations.
 
-1. **Intelligence Hub (Layer 1):** task discovery, planning, orchestration, constrained notation engineering and feedback.
-2. **Universal Notation Hub (Layer 2):** notation registration, repositories, validation, mappings, capability discovery, versioning and provenance.
-3. **Interpretation and Implementation Hub (Layer 3):** notation interpreters, domain implementations, execution dispatch and evaluation.
+The current repository contains a three-layer architecture, local reference workflows, and a growing set of planning, execution, learning, reasoning, and meta-evaluation components. It is a research prototype—not a claim that AGI has been achieved.
 
-## New in v0.6.1
+> **Current development priority:** make the existing system work as one integrated, reproducible application; verify it end to end; only then add further intelligence capabilities.
 
-- **Dependency-aware parallel execution:** Layer 1 schedules independent ready steps concurrently with a configurable worker limit.
-- **Self-correcting recovery:** bounded failure/evaluation replanning can preserve unchanged completed outputs using step/input fingerprints.
-- **Safe retries:** retries require both gateway-reported retryability and manifest-declared idempotency; all calls remain behind Layer 3 authorization.
+## Architecture
 
-## New in v0.6
+UNH-AGI is one system containing three principal functional layers. The project itself can provide capabilities across all three layers; they are not three external hubs that UNH-AGI must depend on. The layers may be implemented internally, while hub interfaces provide a way to discover and invoke capabilities offered by other independent projects.
 
-- **Autonomous semantic planning contract:** an injected semantic provider decomposes goals into capability-based subtasks; Layer 1 validates the graph and resolves Layer 2 providers.
-- **Adaptive replanning:** bounded feedback-driven decomposition revisions exclude the provider associated with the failed step.
-- **Provider isolation:** semantic planners cannot select concrete resource IDs or bypass Layer 3 authorization.
+1. **Layer 1 — General Intelligence: User Task Understanding, Notation System Development and Reasoning:** understands the user's request, intent, goals, requirements, and constraints; formalizes tasks; identifies relevant domains; discovers, evaluates, and matches domain-specific notation systems; authors task-specific notation instances; develops or evolves notation systems when representational gaps exist; reasons about tasks, decomposes them, plans dependencies, coordinates execution, and evaluates outcomes against the user's intent.
+2. **Layer 2 — Universal Notation and Resource Infrastructure:** provides shared infrastructure for notation-system definitions and versions, notation instances and references, knowledge, resource manifests, capability descriptions, mappings, compatibility, validation, provenance, lifecycle management, and route resolution.
+3. **Layer 3 — Interpretation and Implementation:** interprets and implements validated notation representations through specialist composers, interpreters, runtimes, tools, and services to produce outputs and real or computational outcomes.
 
-## New in v0.5
+**Important distinction:** task-specific notation authoring creates an instance using an existing notation system. Notation-system development creates, extends, or evolves the representational system itself. Layer 1 performs the intellectual work and proposes changes; Layer 2 provides controlled registration, validation, versioning, discovery, and publication; Layer 3 supplies compatible interpretation and implementation. UNH-AGI can use its own internal resources or discover and invoke resources from other projects through hub interfaces and the controlled Invocation Gateway.
 
-- **Quality-aware mapping routes:** mapping edges now declare confidence, estimated semantic loss and execution cost.
-- **Adaptive route selection:** the mapping graph uses a cost-aware shortest-path algorithm rather than choosing the first breadth-first route.
-- **Explainable route planning:** the agent reports mapper IDs, route cost, declared reliability, estimated cumulative semantic loss and execution cost.
-- **Route execution trace:** completed transformations include the selected route metrics.
-- **Author and license metadata:** project metadata identifies Lican Huang; the repository includes the standard MIT License.
+The layers have distinct responsibilities but do not have to be separate servers, services, or projects. A hub is an integration/discovery interface for connecting projects and resources; it is not another architectural layer and does not mean the three layers must be outsourced. Layer 2 discovery is not authorization, and a valid notation or successful invocation is not proof that the user's goal was achieved.
 
-Route weights can be customized by callers. Defaults prioritize reliability, then semantic preservation, with a smaller contribution from declared execution cost. These values are currently integrator-supplied metadata, not empirically calibrated measurements.
+## Current implementation
 
-## Run
+### Core architecture and reference workflows
 
-Requires Python 3.10+ and no third-party runtime packages. Run from this directory:
+- **Layer 2 resource registry:** local SQLite-backed, versioned resource manifests; capability/domain/notation filtering; lifecycle and validation constraints; exact-version resolution. Discovery returns route metadata and does not execute resources.
+- **Layer 3 Invocation Gateway:** checks request structure, resource and operation eligibility, schema identifiers, and caller authorization. It fails closed when an authorizer or trusted transport is not configured. Transport is injected; the repository does not provide a general-purpose network client.
+- **Calligraphy reference domain:** a local CWSR-Lite pipeline for text lookup, score composition, validation, and SVG text-layout rendering.
+- **Cross-domain reference workflow:** coordinates Calligraphy with symbolic Music events through separately registered resources and the shared gateway.
+- **General Intelligence Hub orchestration baseline:** domain adapters declare capability and operation requirements; the current hub resolves providers through Layer 2 and dispatches through Layer 3. This is a bounded orchestration baseline, not yet a complete general-purpose input-understanding and notation-development capability.
+
+### Layer 1 General Intelligence: current components and gaps
+
+The repository contains modular planning, learning, reasoning, and meta-evaluation capabilities. Their presence does not mean that the complete General Intelligence lifecycle—general user-task understanding, domain identification, notation matching and authoring, and notation-system development—is already implemented or integrated into every runnable workflow:
+
+- **Milestone 7 — Dependency-graph planning:** validates task graphs, detects cycles and invalid dependencies, and identifies parallel-ready batches.
+- **Milestone 8 — Autonomous semantic planning:** accepts an injected decomposition provider, validates its proposed graph, resolves capability requirements against eligible Layer 2 resources, and supports bounded replanning.
+- **Milestone 9 — Execution and recovery:** executes dependency-ready steps with bounded parallelism, dispatches through the gateway, retries only when the gateway reports retryability and the operation is declared idempotent, and supports bounded replanning/output reuse.
+- **Milestone 10 — Experience memory and strategic learning:** records compact run metadata and observational strategy statistics; produces human-reviewable proposals rather than silently changing policies.
+- **Milestone 11 — Knowledge intake and transfer:** provenance-tracks caller-supplied knowledge, quarantines it for review, supports lexical retrieval, and proposes cross-domain strategy candidates requiring target-domain validation.
+- **Milestone 12 — Scientific discovery workbench:** proposes unvalidated hypotheses and experiment protocols; requires human review before recording aggregate results. It does not run experiments or establish causality.
+- **Milestone 13 — Meta-reasoning:** assesses plan integrity, execution traces, goal-evaluation evidence, and replanning overhead; records compact diagnostics and bounded, advisory recommendations.
+
+See the milestone implementation notes in [docs](docs/) and the consolidated [project discussion record](docs/UNH-AGI-Project-Discussion-Record.md).
+
+## Run the current command-line demonstrations
+
+Requires **Python 3.10 or later** and uses the Python standard library for the current local prototype. Run commands from the repository root:
 
 ```bash
 python __main__.py registry
@@ -45,110 +59,64 @@ python __main__.py calligraphy
 python __main__.py music
 python __main__.py cross-domain
 python __main__.py notation-lab
+```
+
+These commands are the repository's existing deterministic demonstration entry point. They exercise the legacy/reference demo system assembled by `unh_setup.py`; they should not be interpreted as proof that all Milestones 7–13 components are already integrated into a single autonomous runtime.
+
+Run the complete unit-test suite from the repository root:
+
+```bash
 python -m unittest discover -s tests -v
 ```
 
-## Layer 2 resource registry (initial implementation)
-
-A versioned SQLite-backed resource registry is available in `universal_notation_hub.registry`. It supports resource manifest registration, exact capability filtering, domain/lifecycle/validation/notation constraints, multi-version lookup, and stable-ID route resolution. The resolver returns route metadata only; it does not authenticate callers or invoke remote services. See [the implementation note](docs/UNH-AGI-Layer-2-Registry-Implementation.md) and [the project discussion record](docs/UNH-AGI-Project-Discussion-Record.md).
-
-Run its focused tests with:
+Focused tests can also be run individually, for example:
 
 ```bash
 python -m unittest tests.test_resource_registry -v
-```
-
-## Adaptive route model
-
-For each mapping edge, the prototype combines three declared quantities:
-
-- reliability cost: `-log(confidence)`
-- semantic-loss cost: the declared semantic-loss estimate
-- execution cost: the declared relative cost
-
-The default route cost is:
-
-`-log(confidence) + 3 × semantic_loss + 0.1 × execution_cost`
-
-Path reliability is multiplied across edges. Cumulative semantic loss is estimated as `1 - product(1 - loss_i)`. These are planning heuristics, not claims of measured semantic equivalence. Route selection can only choose among registered mappings; it does not yet learn mappings from data.
-
-## Research boundaries
-
-- Task-to-notation discovery remains lexical and explainable, not deep semantic understanding.
-- Route optimization operates on declared metadata; confidence, loss and cost need empirical calibration.
-- CWSR is a small CWSR-Lite demonstration, not the complete CWSR specification or the full Calligraphy repository.
-- Music events are symbolic; no audio renderer is included.
-- Painting notation (PSR) and mathematical notation are registered but do not yet have executable domain pipelines.
-- Notation engineering remains constrained and approval-gated; arbitrary generated code is not executed.
-- The agent is a deterministic research prototype, not an autonomous AGI system.
-
-## Architectural principle
-
-Notations, interpreters, implementations and mappings are many-to-many. Syntactic validity, declared semantics, semantic compatibility, operational execution and empirical evaluation are distinct. The hub records these distinctions rather than assuming that a valid notation guarantees a correct result.
-
-## License
-
-This project is distributed under the MIT License. See [LICENSE](LICENSE).
-
-
-## General Intelligence Hub orchestration (Milestone 5)
-
-The resource-oriented orchestration path extends the existing Intelligence Hub prototype. Domain task adapters declare task interpretation, capability requirements, step input construction, and evaluation; the hub discovers concrete providers through the Layer 2 resource registry and invokes them through the Layer 3 gateway. The first Calligraphy adapter demonstrates a four-step capability-discovered workflow.
-
-See [Milestone 5 — General Intelligence Hub Integration](docs/UNH-AGI-General-Intelligence-Hub-Milestone-5.md) and the [project discussion record](docs/UNH-AGI-Project-Discussion-Record.md).
-
-Run the focused tests with:
-
-```bash
-python -m unittest tests.test_general_intelligence_hub -v
-```
-
-The Calligraphy intake adapter is a deterministic reference adapter, not a general natural-language understanding model. Tests are committed but have not been run as part of this milestone.
-
-
-## Cross-domain coordination (Milestone 6)
-
-The General Intelligence Hub now supports per-step domain constraints in a composite plan. The Calligraphy + Music reference workflow discovers resources independently from `domain.calligraphy` and `domain.music`, invokes each through the shared gateway, and evaluates the integrated outputs. The Music resource emits symbolic events only; it does not synthesize audio.
-
-See [Milestone 6 — Cross-Domain Intelligence and Coordination](docs/UNH-AGI-Cross-Domain-Coordination-Milestone-6.md), the [cross-domain tests](tests/test_cross_domain_coordination.py), and the [project discussion record](docs/UNH-AGI-Project-Discussion-Record.md).
-
-Run the focused tests with:
-
-```bash
+python -m unittest tests.test_invocation_gateway -v
+python -m unittest tests.test_calligraphy_reference_domain -v
 python -m unittest tests.test_cross_domain_coordination -v
-```
-
-The tests are committed but have not been executed as part of this milestone.
-
-
-## Task decomposition and dependency-graph planner (Milestone 7)
-
-Layer 1 now validates adapter-proposed task graphs, detects missing dependencies and cycles, computes deterministic topological order, and exposes dependency batches showing parallel-ready work. Legacy plans remain sequential by default. The Calligraphy + Music reference workflow identifies rendering and symbolic music composition as independently ready after score validation. The current executor still runs sequentially; concurrent dispatch and autonomous decomposition of arbitrary tasks are future work.
-
-See [Milestone 7](docs/UNH-AGI-Task-Decomposition-and-Dependency-Graph-Planner-Milestone-7.md), [dependency graph tests](tests/test_dependency_graph.py), and the [project discussion record](docs/UNH-AGI-Project-Discussion-Record.md).
-
-
-## Autonomous semantic task decomposition (Milestone 8)
-
-Layer 1 now exposes `AutonomousTaskPlanner`, which accepts a goal and an injected semantic decomposition provider, validates proposed subtasks and dependencies, and resolves capability/operation requirements against published, validated Layer 2 resources. The provider proposes intents and capability needs; it cannot choose resource IDs. Bounded adaptive replanning supplies failure/evaluation feedback to the decomposer and excludes the provider associated with the failed step. This component returns a resolved plan; execution remains a separate Layer 3 gateway responsibility. It is a planning contract, not a bundled foundation model or a claim of autonomous AGI.
-
-See [Milestone 8](docs/UNH-AGI-Autonomous-Semantic-Task-Decomposition-Milestone-8.md), [autonomous planning tests](tests/test_autonomous_planning.py), and the [project discussion record](docs/UNH-AGI-Project-Discussion-Record.md).
-
-Run the focused tests with:
-
-```bash
 python -m unittest tests.test_autonomous_planning -v
-```
-
-
-## Autonomous execution, parallel scheduling and recovery (Milestone 9)
-
-Layer 1 now provides `AutonomousPlanExecutor` to execute a resolved DAG in parallel-ready batches, enforce dependency completion, and invoke every resource through the Layer 3 Invocation Gateway. Retries require both an explicitly retryable gateway result and an idempotent operation declaration. Bounded replanning can respond to failed steps or inadequate goal evaluation and reuses completed outputs only when the step definition and constructed input are unchanged. No automatic rollback or compensation is claimed; those require domain-specific mechanisms.
-
-See [Milestone 9](docs/UNH-AGI-Autonomous-Execution-Parallel-Scheduling-Recovery-Milestone-9.md) and [autonomous execution tests](tests/test_autonomous_execution.py).
-
-Run the focused tests with:
-
-```bash
 python -m unittest tests.test_autonomous_execution -v
+python -m unittest tests.test_experience_memory -v
+python -m unittest tests.test_milestone_11_learning -v
+python -m unittest tests.test_milestone_12_scientific_discovery -v
+python -m unittest tests.test_milestone_13_metacognition -v
 ```
+
+**Verification status:** this README does not assert that the complete suite currently passes. Establish a fresh test baseline in the target environment and report only tests that have actually been executed.
+
+## Important design and research boundaries
+
+- The current task intake and reference adapters are deterministic and narrow; they are not general natural-language understanding, broad domain identification, or robust notation-system matching.
+- General-purpose notation-system authoring, autonomous notation-system development/evolution, and a governed end-to-end lifecycle for publishing newly developed notation systems remain architectural goals, not completed capabilities.
+- Semantic task decomposition requires an injected provider. No foundation model is bundled as the autonomous planner.
+- Resource capability matching and experience/knowledge retrieval are currently deterministic or lexical, not deep semantic understanding.
+- Provider planning metadata and meta-reasoning scores are heuristics, not empirically calibrated measures.
+- Knowledge acquisition accepts caller-supplied content; it does not autonomously crawl the web or independently verify factuality, source authenticity, or license claims. New knowledge is quarantined pending review.
+- Strategic learning and cross-domain transfer produce recommendations; they do not automatically modify planner policy, provider ranking, permissions, or model weights.
+- The scientific-discovery workbench designs protocols and records reviewed aggregate results; it does not recruit participants, execute experiments, or establish statistical significance or causality.
+- The Calligraphy renderer emits SVG text layout. It does not simulate brush pressure, ink physics, paper texture, or authentic brush dynamics.
+- The Music reference implementation emits symbolic events only; it does not synthesize audio.
+- Painting and mathematical notation do not yet have complete executable domain pipelines.
+- The Invocation Gateway requires explicitly injected authorization and trusted transport adapters. Layer 2 validation and Layer 3 authorization remain mandatory for operational execution.
+- Automatic rollback/compensation, durable execution checkpoints, production-grade quotas, remote registry federation, and general-purpose external service execution are not claimed.
+
+## Development direction
+
+Milestone 14 (autonomous cognitive strategy selection and benchmark-driven intelligence optimization) is **deferred**, not cancelled. The immediate work is operational integration and verification:
+
+1. Audit the repository structure, runtime entry points, configuration, persistence, and contracts across Layers 1–3.
+2. Establish a real test baseline; separate environment/setup problems from code defects.
+3. Fix the smallest set of integration and reliability issues revealed by that baseline.
+4. Add end-to-end coverage and reproducible Calligraphy and cross-domain demonstrations.
+5. Evaluate an unfamiliar task to expose generality limits.
+6. Improve installation, configuration, startup, expected-output, and troubleshooting documentation.
+
+Continue development on the long-lived `dev-0.6` branch. The stable release baseline remains **v0.6.1**. Do not create a release, pull request, merge, or version bump without explicit direction.
+
+## Historical note: v0.5 route optimization
+
+The v0.5 work introduced quality-aware notation-mapping route selection using declared reliability, estimated semantic loss, and relative execution-cost metadata. The route weights are planning heuristics supplied by integrators, not empirically calibrated measurements. This is a historical capability, not the current release headline; the project has since advanced through the v0.6/v0.6.1 planning and execution work and Milestones 10–13.
+
+For the architecture rationale and decision history, see the [project discussion record](docs/UNH-AGI-Project-Discussion-Record.md). For the MIT terms, see [LICENSE](LICENSE).

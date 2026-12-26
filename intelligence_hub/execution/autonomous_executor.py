@@ -32,13 +32,25 @@ class AutonomousPlanExecutor:
     """
 
     def __init__(self, gateway, *, max_workers: int = 4, max_retries: int = 1,
-                 max_replans: int = 2):
+                 max_replans: int = 2, experience_memory=None):
         if max_workers < 1 or max_retries < 0 or max_replans < 0:
             raise ValueError("worker count must be positive; retry limits cannot be negative")
         self.gateway = gateway
         self.max_workers = max_workers
         self.max_retries = max_retries
         self.max_replans = max_replans
+        self.experience_memory = experience_memory
+
+    def _finish(self, goal, plan, result):
+        """Persist compact outcome evidence without allowing learning to block execution."""
+        if self.experience_memory is not None:
+            try:
+                self.experience_memory.record(goal, plan, result)
+                result["learning_recorded"] = True
+            except Exception as exc:
+                result["learning_recorded"] = False
+                result["learning_error"] = str(exc)[:300]
+        return result
 
     def _invoke_step(self, step, payload, principal):
         request = {
@@ -148,9 +160,10 @@ class AutonomousPlanExecutor:
 
             if failed:
                 if replanner is None or replans >= self.max_replans:
-                    return {"success": False, "status": failed["status"],
-                            "failed_step": failed["failed_step"], "error": failed,
-                            "outputs": outputs, "trace": all_trace, "replans": replans}
+                    return self._finish(goal, current_plan, {
+                        "success": False, "status": failed["status"],
+                        "failed_step": failed["failed_step"], "error": failed,
+                        "outputs": outputs, "trace": all_trace, "replans": replans})
                 replans += 1
                 feedback = {**failed, "completed_step_ids": sorted(outputs),
                             "instruction": "Repair the failed or blocked portion; preserve valid completed work."}
@@ -161,13 +174,15 @@ class AutonomousPlanExecutor:
 
             evaluation = evaluate(deepcopy(goal), deepcopy(outputs)) if evaluate else {"passed": True}
             if evaluation.get("passed") is True:
-                return {"success": True, "status": "succeeded", "plan": current_plan,
-                        "outputs": outputs, "trace": all_trace, "evaluation": evaluation,
-                        "replans": replans}
+                return self._finish(goal, current_plan, {
+                    "success": True, "status": "succeeded", "plan": current_plan,
+                    "outputs": outputs, "trace": all_trace, "evaluation": evaluation,
+                    "replans": replans})
             if replanner is None or replans >= self.max_replans:
-                return {"success": False, "status": "evaluation_failed",
-                        "plan": current_plan, "outputs": outputs, "trace": all_trace,
-                        "evaluation": evaluation, "replans": replans}
+                return self._finish(goal, current_plan, {
+                    "success": False, "status": "evaluation_failed",
+                    "plan": current_plan, "outputs": outputs, "trace": all_trace,
+                    "evaluation": evaluation, "replans": replans})
             replans += 1
             feedback = {"failed_step": None, "reason": "goal evaluation was inadequate",
                         "evaluation": deepcopy(evaluation),
