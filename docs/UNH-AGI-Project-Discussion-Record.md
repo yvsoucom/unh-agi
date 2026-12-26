@@ -211,3 +211,28 @@ Safety and research boundaries:
 - Tests were added but have not been run in this environment.
 
 The intended controlled loop is: execute → record compact evidence → aggregate outcomes → propose a bounded experiment → human review. Stable release version remains 0.6.1; Milestone 10 development is on `dev-0.6`.
+
+
+## Milestone 11 — Autonomous Knowledge Acquisition, Semantic Experience Retrieval and Cross-Domain Transfer Learning
+
+The user requested implementation of Milestone 11 and asked that this discussion be saved. Work was performed directly on the long-lived `dev-0.6` branch. Stable release baseline remains v0.6.1; no release version bump, milestone branch, or pull request was created.
+
+Implemented:
+- `intelligence_hub/learning/knowledge_acquisition.py`: local SQLite provenance ledger for caller-supplied knowledge candidates. Mandatory title/content/source URI/source type/license, SHA-256 content digest, domain/tags, pending-review quarantine, explicit approve/reject decision with reviewer/rationale, and approved-only search.
+- `intelligence_hub/learning/semantic_retrieval.py`: deterministic explainable token-set Jaccard retrieval over approved knowledge and compact experience records; supports domain and successful-only filters.
+- `intelligence_hub/learning/cross_domain_transfer.py`: proposes source-domain strategies when minimum successful samples, shared explicit task tags and observed success thresholds are met. Recommendations require target-domain validation.
+- `intelligence_hub/learning/__init__.py`: exports Milestone 11 public APIs.
+- `tests/test_milestone_11_learning.py`: provenance, quarantine/review, approved-only retrieval, experience ranking, cross-domain transfer and evidence-threshold tests.
+- `docs/UNH-AGI-Autonomous-Knowledge-Acquisition-Semantic-Retrieval-Cross-Domain-Transfer-Milestone-11.md`: architecture, APIs, safety boundaries and next research steps.
+- `README.md`: Milestone 11 summary and test reference.
+
+Research and safety boundaries:
+- Knowledge intake accepts content supplied by a caller; it does not autonomously crawl the web or independently verify source authenticity, license claims or factual correctness.
+- Candidate material remains quarantined until an explicit review. Approved content remains data, not executable instructions.
+- Semantic retrieval uses deterministic token overlap, not embeddings or deep semantic understanding.
+- Cross-domain tag overlap is a heuristic, not proof of semantic equivalence or transferability.
+- Transfer recommendations require held-out target-domain evaluation and do not change planner behavior, provider ranking, permissions or policy.
+- Layer 2 validation and Layer 3 gateway authorization remain mandatory.
+- Tests were added but have not been executed in this environment.
+
+Intended learning flow now becomes: acquire with provenance → quarantine and review → retrieve relevant knowledge/experience → propose cross-domain strategy candidates → validate on target-domain tasks → human-governed adoption.
