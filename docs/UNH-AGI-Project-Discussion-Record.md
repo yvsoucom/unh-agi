@@ -262,3 +262,29 @@ Scientific integrity and safety boundaries:
 - Tests were added but have not been executed in this environment.
 
 Intended workflow: retrieve evidence → generate falsifiable hypotheses → pre-register control/treatment design → human review → separately authorized experiment → record aggregate results → evaluate reproducibility and limitations.
+
+
+## Milestone 13 — Autonomous Meta-Reasoning, Cognitive Architecture, Self-Evaluation and Recursive Intelligence Improvement
+
+The user approved Milestone 13 and requested implementation plus preservation of this discussion. Work was performed directly on the persistent `dev-0.6` branch. The stable release baseline remains v0.6.1; no release bump, milestone branch, pull request or merge was created.
+
+Implemented:
+- `intelligence_hub/metacognition/cognitive_architecture.py`: `CognitiveArchitecture` and `MetaReasoningError`. The assessment layer accepts a goal, plan and execution result and evaluates dependency graph integrity, trace reliability, goal-evaluation coverage and replanning overhead.
+- The output includes separate heuristic dimensions, a transparent aggregate score, findings, bounded reflection depth, recommended next steps and explicit limitations.
+- Optional injected collaborators connect Milestone 10 experience retrieval/strategic analysis, Milestone 11 approved-knowledge retrieval, and Milestone 12 hypothesis generation. Collaborator errors are isolated and surfaced as diagnostics.
+- A SQLite review journal stores only domain, fingerprints, score/status, compact findings/recommendations and reflection depth. Raw goals/prompts, plans, execution outputs, credentials and artifacts are not persisted.
+- `intelligence_hub/metacognition/__init__.py`: public exports.
+- `tests/test_milestone_13_metacognition.py`: successful episode assessment, cycle detection, missing evaluation, invalid input and journal privacy tests.
+- `docs/UNH-AGI-Autonomous-Meta-Reasoning-Cognitive-Architecture-Self-Evaluation-Milestone-13.md`: design, API example, boundaries and next research steps.
+- `README.md`: Milestone 13 architecture summary and focused test command.
+
+Architecture and safety boundaries:
+- This is a meta-evaluation and reflection layer, not a self-modifying agent. It does not change plans, code, policies, model weights, provider rankings, resource manifests, permissions or authorization rules.
+- Reflection is bounded (configured maximum depth 0–5) and diagnostic; recommendations are not executed automatically.
+- The scores are transparent heuristic diagnostics, not calibrated measures of intelligence or reasoning quality.
+- A successful execution trace does not establish semantic correctness, factuality, safety or user satisfaction.
+- Retrieved content and historical correlations remain fallible; similarity is not truth and observational strategy rates do not establish causality.
+- Any later operational execution remains subject to Layer 2 validation and Layer 3 Invocation Gateway authorization.
+- Tests were added but have not been executed in this environment.
+
+The intended integrated loop is: plan → execute through the authorized gateway → evaluate task outcome → inspect reasoning and execution evidence → retrieve relevant approved knowledge/experience → formulate bounded recommendations or hypotheses → human review and separately authorized validation. Recursive improvement remains advisory until supported by independent benchmarks, reproducible experiments and explicit governance.
