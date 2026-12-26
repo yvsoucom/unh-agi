@@ -135,7 +135,7 @@ class AutonomousPlanExecutor:
                                   "retry_suppressed": error.get("retry_suppressed", False)}
                         all_trace.append({"step_id": sid, "status": error["status"],
                                           "resource_id": step["resource_id"], "attempts": attempts})
-                        break
+                        continue
                     output, attempts = result
                     outputs[sid] = output
                     completed_cache[sid] = {"fingerprint": key, "output": deepcopy(output)}
