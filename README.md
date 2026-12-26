@@ -1,4 +1,4 @@
-# UNH-AGI v0.5.0
+# UNH-AGI v0.6.0
 
 **Author:** Lican Huang  
 **License:** MIT License  
@@ -9,6 +9,12 @@ UNH-AGI is a local research prototype for investigating the Universal Notation H
 1. **Intelligence Hub (Layer 1):** task discovery, planning, orchestration, constrained notation engineering and feedback.
 2. **Universal Notation Hub (Layer 2):** notation registration, repositories, validation, mappings, capability discovery, versioning and provenance.
 3. **Interpretation and Implementation Hub (Layer 3):** notation interpreters, domain implementations, execution dispatch and evaluation.
+
+## New in v0.6
+
+- **Autonomous semantic planning contract:** an injected semantic provider decomposes goals into capability-based subtasks; Layer 1 validates the graph and resolves Layer 2 providers.
+- **Adaptive replanning:** bounded feedback-driven decomposition revisions exclude the provider associated with the failed step.
+- **Provider isolation:** semantic planners cannot select concrete resource IDs or bypass Layer 3 authorization.
 
 ## New in v0.5
 
@@ -114,3 +120,16 @@ The tests are committed but have not been executed as part of this milestone.
 Layer 1 now validates adapter-proposed task graphs, detects missing dependencies and cycles, computes deterministic topological order, and exposes dependency batches showing parallel-ready work. Legacy plans remain sequential by default. The Calligraphy + Music reference workflow identifies rendering and symbolic music composition as independently ready after score validation. The current executor still runs sequentially; concurrent dispatch and autonomous decomposition of arbitrary tasks are future work.
 
 See [Milestone 7](docs/UNH-AGI-Task-Decomposition-and-Dependency-Graph-Planner-Milestone-7.md), [dependency graph tests](tests/test_dependency_graph.py), and the [project discussion record](docs/UNH-AGI-Project-Discussion-Record.md).
+
+
+## Autonomous semantic task decomposition (Milestone 8)
+
+Layer 1 now exposes `AutonomousTaskPlanner`, which accepts a goal and an injected semantic decomposition provider, validates proposed subtasks and dependencies, and resolves capability/operation requirements against published, validated Layer 2 resources. The provider proposes intents and capability needs; it cannot choose resource IDs. Bounded adaptive replanning supplies failure/evaluation feedback to the decomposer and excludes the provider associated with the failed step. This component returns a resolved plan; execution remains a separate Layer 3 gateway responsibility. It is a planning contract, not a bundled foundation model or a claim of autonomous AGI.
+
+See [Milestone 8](docs/UNH-AGI-Autonomous-Semantic-Task-Decomposition-Milestone-8.md), [autonomous planning tests](tests/test_autonomous_planning.py), and the [project discussion record](docs/UNH-AGI-Project-Discussion-Record.md).
+
+Run the focused tests with:
+
+```bash
+python -m unittest tests.test_autonomous_planning -v
+```
