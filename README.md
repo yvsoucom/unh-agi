@@ -12,15 +12,15 @@ The current repository contains a three-layer architecture, local reference work
 
 ## Architecture
 
-UNH-AGI has three principal functional hubs. They are architectural responsibilities, not necessarily separate physical deployments.
+UNH-AGI is one system containing three principal functional layers. The project itself can provide capabilities across all three layers; they are not three external hubs that UNH-AGI must depend on. The layers may be implemented internally, while hub interfaces provide a way to discover and invoke capabilities offered by other independent projects.
 
-1. **Layer 1 — General Intelligence Hub:** understands user input and intent; formalizes tasks; identifies relevant domains; discovers, evaluates, and matches domain-specific notation systems; authors task-specific notation instances; develops or evolves notation systems when representational gaps exist; decomposes tasks, plans dependencies, coordinates execution, and evaluates outcomes.
-2. **Layer 2 — Universal Notation and Resource Hub:** provides shared infrastructure for notation-system definitions and versions, notation instances and references, knowledge, resource manifests, capability descriptions, mappings, compatibility, validation, provenance, lifecycle management, and route resolution.
-3. **Layer 3 — Interpretation and Implementation Hub:** interprets and implements validated notation representations through specialist composers, interpreters, runtimes, tools, and services to produce outputs and real or computational outcomes.
+1. **Layer 1 — General Intelligence:** understands user input and intent; formalizes tasks; identifies relevant domains; discovers, evaluates, and matches domain-specific notation systems; authors task-specific notation instances; develops or evolves notation systems when representational gaps exist; decomposes tasks, plans dependencies, coordinates execution, and evaluates outcomes.
+2. **Layer 2 — Universal Notation and Resource Infrastructure:** provides shared infrastructure for notation-system definitions and versions, notation instances and references, knowledge, resource manifests, capability descriptions, mappings, compatibility, validation, provenance, lifecycle management, and route resolution.
+3. **Layer 3 — Interpretation and Implementation:** interprets and implements validated notation representations through specialist composers, interpreters, runtimes, tools, and services to produce outputs and real or computational outcomes.
 
-**Important distinction:** task-specific notation authoring creates an instance using an existing notation system. Notation-system development creates, extends, or evolves the representational system itself. Layer 1 performs the intellectual work and proposes changes; Layer 2 provides controlled registration, validation, versioning, and publication; Layer 3 supplies compatible interpretation and implementation. The Invocation Gateway remains the controlled, policy-enforcing execution boundary.
+**Important distinction:** task-specific notation authoring creates an instance using an existing notation system. Notation-system development creates, extends, or evolves the representational system itself. Layer 1 performs the intellectual work and proposes changes; Layer 2 provides controlled registration, validation, versioning, discovery, and publication; Layer 3 supplies compatible interpretation and implementation. UNH-AGI can use its own internal resources or discover and invoke resources from other projects through hub interfaces and the controlled Invocation Gateway.
 
-The layers have distinct responsibilities and need not be deployed as three separate servers. Layer 2 discovery is not authorization, and a valid notation or successful invocation is not proof that the user's goal was achieved.
+The layers have distinct responsibilities but do not have to be separate servers, services, or projects. A hub is an integration/discovery interface for connecting projects and resources; it is not another architectural layer and does not mean the three layers must be outsourced. Layer 2 discovery is not authorization, and a valid notation or successful invocation is not proof that the user's goal was achieved.
 
 ## Current implementation
 
@@ -32,7 +32,7 @@ The layers have distinct responsibilities and need not be deployed as three sepa
 - **Cross-domain reference workflow:** coordinates Calligraphy with symbolic Music events through separately registered resources and the shared gateway.
 - **General Intelligence Hub orchestration baseline:** domain adapters declare capability and operation requirements; the current hub resolves providers through Layer 2 and dispatches through Layer 3. This is a bounded orchestration baseline, not yet a complete general-purpose input-understanding and notation-development capability.
 
-### Layer 1 General Intelligence Hub: current components and gaps
+### Layer 1 General Intelligence: current components and gaps
 
 The repository contains modular planning, learning, reasoning, and meta-evaluation capabilities. Their presence does not mean that the complete General Intelligence lifecycle—general user-input understanding, domain identification, notation matching and authoring, and notation-system development—is already implemented or integrated into every runnable workflow:
 
