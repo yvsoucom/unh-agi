@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yvsoucom/unh-agi/blob/master/schemas/v1/capability-query.schema.json",
+  "title": "UNH-AGI Capability Query",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "query_id",
+    "task_type",
+    "required_capabilities"
+  ],
+  "properties": {
+    "query_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domain_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "task_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "required_capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "input_contract": {
+      "type": "string"
+    },
+    "desired_outputs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notation_constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "notation_system_id"
+        ],
+        "properties": {
+          "notation_system_id": {
+            "type": "string"
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "role": {
+            "enum": [
+              "producer",
+              "consumer",
+              "validator",
+              "mapper"
+            ]
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_latency_ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_cost": {
+          "type": "number",
+          "minimum": 0
+        },
+        "allowed_statuses": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "draft",
+              "testing",
+              "validated",
+              "published",
+              "deprecated",
+              "suspended",
+              "retired"
+            ]
+          }
+        },
+        "data_residency": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "required_validation_status": {
+          "enum": [
+            "not_yet_validated",
+            "in_progress",
+            "passed"
+          ]
+        },
+        "exclude_resource_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500
+    },
+    "cursor": {
+      "type": "string"
+    }
+  }
+}
