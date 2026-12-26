@@ -236,3 +236,29 @@ Research and safety boundaries:
 - Tests were added but have not been executed in this environment.
 
 Intended learning flow now becomes: acquire with provenance → quarantine and review → retrieve relevant knowledge/experience → propose cross-domain strategy candidates → validate on target-domain tasks → human-governed adoption.
+
+
+## Milestone 12 — Autonomous Reasoning, Hypothesis Generation, Experiment Design and Scientific Discovery
+
+The user requested implementation of Milestone 12 and asked that this discussion be saved. Work was performed directly on the persistent `dev-0.6` branch. Stable release baseline remains v0.6.1; no milestone branch, release bump, pull request or merge was created.
+
+Implemented:
+- `intelligence_hub/reasoning/scientific_discovery.py`: `ScientificDiscoveryWorkbench`, a SQLite-backed research workbench that analyzes Milestone 10 strategy outcome statistics and proposes explicitly unvalidated comparative hypotheses. Hypotheses include null/alternative statements, observed descriptive differences and confounders. Caller-supplied candidate factors can create exploratory hypotheses.
+- Experiment design requires distinct control/treatment arms, primary metric, predeclared success criterion, sample size and an assignment strategy. Protocols are persisted as drafts with execution disabled.
+- Explicit reviewer decision is required before aggregate results can be recorded. Result recording validates counts and stores descriptive success rates/difference; it does not calculate statistical significance or infer causality.
+- `intelligence_hub/reasoning/__init__.py`: public exports.
+- `tests/test_milestone_12_scientific_discovery.py`: hypothesis generation, protocol validation, review gating, aggregate result recording and invalid-count tests.
+- `docs/UNH-AGI-Autonomous-Reasoning-Hypothesis-Generation-Experiment-Design-Scientific-Discovery-Milestone-12.md`: architecture, API, boundaries and future work.
+- `README.md`: Milestone 12 summary and test command.
+
+Scientific integrity and safety boundaries:
+- Hypotheses are candidates, not established facts or discoveries.
+- Observed strategy rates are descriptive and may be confounded by task mix, difficulty, provider availability and selection effects.
+- The workbench designs protocols but does not run experiments, randomize participants, recruit subjects or interact with external systems.
+- Approval is a recorded human review, not operational authorization.
+- Aggregate rate differences do not establish statistical significance or causality; validated analysis methods and adequate study design remain future work.
+- Real experiments must independently satisfy applicable ethical, legal, privacy and safety requirements.
+- Layer 2 validation and Layer 3 gateway authorization remain mandatory for any future operational execution.
+- Tests were added but have not been executed in this environment.
+
+Intended workflow: retrieve evidence → generate falsifiable hypotheses → pre-register control/treatment design → human review → separately authorized experiment → record aggregate results → evaluate reproducibility and limitations.
