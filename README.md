@@ -77,3 +77,18 @@ Notations, interpreters, implementations and mappings are many-to-many. Syntacti
 ## License
 
 This project is distributed under the MIT License. See [LICENSE](LICENSE).
+
+
+## General Intelligence Hub orchestration (Milestone 5)
+
+The resource-oriented orchestration path extends the existing Intelligence Hub prototype. Domain task adapters declare task interpretation, capability requirements, step input construction, and evaluation; the hub discovers concrete providers through the Layer 2 resource registry and invokes them through the Layer 3 gateway. The first Calligraphy adapter demonstrates a four-step capability-discovered workflow.
+
+See [Milestone 5 — General Intelligence Hub Integration](docs/UNH-AGI-General-Intelligence-Hub-Milestone-5.md) and the [project discussion record](docs/UNH-AGI-Project-Discussion-Record.md).
+
+Run the focused tests with:
+
+```bash
+python -m unittest tests.test_general_intelligence_hub -v
+```
+
+The Calligraphy intake adapter is a deterministic reference adapter, not a general natural-language understanding model. Tests are committed but have not been run as part of this milestone.
