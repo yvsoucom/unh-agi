@@ -56,8 +56,9 @@ class DependencyGraph:
         completed, batches = set(), []
         while len(completed) < len(self.by_id):
             ready = tuple(sorted(
-                sid for sid, deps in self.dependencies.items()
-                if sid not in completed and deps <= completed
+                step["step_id"] for step in self.steps
+                for sid in [step["step_id"]]
+                if sid not in completed and self.dependencies[sid] <= completed
             ))
             if not ready:
                 raise DependencyGraphError(
