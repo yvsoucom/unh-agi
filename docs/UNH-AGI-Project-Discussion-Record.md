@@ -100,3 +100,27 @@ Implementation paths:
 - `implementation_hub/domains/calligraphy/task_adapter.py`
 - `tests/test_general_intelligence_hub.py`
 - `docs/UNH-AGI-General-Intelligence-Hub-Milestone-5.md`
+
+
+## Milestone 6 — Cross-domain intelligence and coordination decisions
+
+The project adds a two-domain reference workflow to test whether Layer 1 can coordinate independently registered specialist resources across domain boundaries.
+
+1. A plan step may declare its own `domain_id`. Layer 1 applies this step-level domain constraint during Layer 2 capability discovery and falls back to the task-level domain for single-domain tasks.
+2. The Calligraphy + Music composite adapter defines subtask order and data dependencies, but does not choose concrete resource IDs. Layer 1 resolves each capability from Layer 2 manifests.
+3. The shared reference environment registers the symbolic Music accompaniment composer separately under `domain.music`, alongside the existing Calligraphy resources under `domain.calligraphy`.
+4. The workflow resolves poem text, composes and validates a CWSR-Lite score, renders SVG, then passes source text and glyph-count metadata to the Music resource to create symbolic events.
+5. The gateway authorizer checks that the caller is authorized for every domain declared by the selected resource. Authorization for Calligraphy alone is insufficient to invoke the Music resource.
+6. Integrated evaluation checks structural validity, artifact creation, source-text continuity, and event-to-glyph count correspondence. These checks do not establish aesthetic quality or deep semantic equivalence between poetry and music.
+7. The Music resource is symbolic only; it does not synthesize audio. The deterministic adapter is a reference decomposition, not autonomous natural-language planning.
+8. The implementation remains sequential and local. Dependency-DAG scheduling, parallel execution, replanning, recovery, quality-calibrated provider selection, and autonomous cross-domain decomposition remain future work.
+9. Tests are committed but have not been executed for this milestone. The milestone demonstrates cross-domain orchestration plumbing, not AGI.
+
+Implementation paths:
+- `intelligence_hub/orchestration/general_intelligence.py`
+- `implementation_hub/domains/music/reference_resource.py`
+- `implementation_hub/domains/cross_domain/__init__.py`
+- `implementation_hub/domains/cross_domain/reference_environment.py`
+- `implementation_hub/domains/cross_domain/task_adapter.py`
+- `tests/test_cross_domain_coordination.py`
+- `docs/UNH-AGI-Cross-Domain-Coordination-Milestone-6.md`
