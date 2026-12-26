@@ -68,7 +68,7 @@ The first end-to-end specialist domain is implemented as a deterministic CWSR-Li
 4. The knowledge corpus contains the classical poem `静夜思` as a demonstration entry. Unknown titles are not guessed; callers must supply exact text. User-supplied text is preserved.
 5. CWSR-Lite records source text, title/author, style, layout, canvas dimensions, and ordered glyph positions. The validator checks notation/version, style/layout, canvas bounds, and glyph/text sequence consistency.
 6. The renderer emits SVG text layout. Font selection is a rendering hint; brush pressure, ink physics, paper texture, and authentic brush-stroke generation are not claimed. PNG/PDF export is not part of this increment.
-7. Resource manifests carry prototype publication and validation metadata backed by local reference tests; this is not independent certification.
+7. Resource manifests carry prototype publication and a self-assessment validation marker to permit gateway exercise; this is not evidence of executed CI tests or independent certification.
 8. The end-to-end response includes the score, validation result, SVG artifact, resource versions, and explicit evaluation checks.
 
 Implementation paths:
