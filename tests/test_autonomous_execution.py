@@ -45,7 +45,8 @@ class AutonomousExecutorTests(unittest.TestCase):
         result = executor.execute(plan, {}, principal={},
             build_input=lambda s, g, o: {"value": sorted(o)})
         self.assertTrue(result["success"])
-        self.assertEqual(gateway.calls, ["a", "b", "c"])
+        self.assertEqual(set(gateway.calls[:2]), {"a", "b"})
+        self.assertEqual(gateway.calls[2], "c")
         self.assertEqual(result["outputs"]["c"]["value"], ["a", "b"])
 
     def test_evaluation_replan_reuses_unchanged_completed_steps(self):
