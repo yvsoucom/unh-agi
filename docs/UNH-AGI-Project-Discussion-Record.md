@@ -124,3 +124,20 @@ Implementation paths:
 - `implementation_hub/domains/cross_domain/task_adapter.py`
 - `tests/test_cross_domain_coordination.py`
 - `docs/UNH-AGI-Cross-Domain-Coordination-Milestone-6.md`
+
+
+## Milestone 7 — General task decomposition and dependency-graph planner
+
+The user requested a general task decomposition and dependency-graph planner and asked that this discussion be saved. The project adds a reusable Layer 1 DAG abstraction. It validates node identity and dependency references, rejects cycles, computes deterministic topological order, and exposes dependency batches as parallel-ready groups alongside a sequential strategy.
+
+Legacy adapters with no dependency metadata retain sequential behavior. The Calligraphy + Music adapter declares explicit dependencies: knowledge → compose → validate, followed by render and music as independently ready work after validation. Both are surfaced in the same dependency batch. The executor remains sequential; no concurrent execution is claimed.
+
+The planner still relies on task adapters to propose domain-specific subtask descriptions. This improves generality of planning representation but is not yet autonomous decomposition of arbitrary unfamiliar tasks. Future work includes semantic task decomposition, capability matching, safe concurrent execution, cost/resource-aware strategy selection, runtime replanning, and recovery.
+
+Implementation paths:
+- `intelligence_hub/orchestration/dependency_graph.py`
+- `intelligence_hub/orchestration/general_intelligence.py`
+- `intelligence_hub/orchestration/__init__.py`
+- `implementation_hub/domains/cross_domain/task_adapter.py`
+- `tests/test_dependency_graph.py`
+- `docs/UNH-AGI-Task-Decomposition-and-Dependency-Graph-Planner-Milestone-7.md`
