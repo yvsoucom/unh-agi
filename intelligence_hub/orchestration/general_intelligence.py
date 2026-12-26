@@ -63,7 +63,7 @@ class GeneralIntelligenceHub:
             raise TaskPlanningError("Every plan step needs one required_capability")
         query = {
             "required_capabilities": [capability],
-            "domain_ids": [task["domain_id"]] if task.get("domain_id") else [],
+            "domain_ids": ([step["domain_id"]] if step.get("domain_id") else ([task["domain_id"]] if task.get("domain_id") else [])),
             "notation_constraints": step.get("notation_constraints", []),
             "constraints": {
                 "allowed_statuses": step.get("allowed_statuses", ["published"]),
@@ -99,7 +99,7 @@ class GeneralIntelligenceHub:
             "output_schema": operation.get("output_schema"),
             "selection_reason": {
                 "capability_match": capability,
-                "domain_match": task.get("domain_id"),
+                "domain_match": step.get("domain_id", task.get("domain_id")),
                 "lifecycle_status": chosen["lifecycle_status"],
                 "validation_status": chosen.get("validation", {}).get("status"),
                 "candidate_count": len(candidates),
