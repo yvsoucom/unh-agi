@@ -193,3 +193,19 @@ python -m unittest tests.test_milestone_13_metacognition -v
 ```
 
 Tests are committed but have not been executed in this environment.
+
+## Development priority: operational integration before further intelligence expansion
+
+The immediate development priority is to make the existing prototype operate as one integrated, reproducible system. Milestone 14 (autonomous cognitive strategy selection and benchmark-driven optimization) is deferred, not cancelled. No additional intelligence milestone should displace the operational work unless a concrete need emerges from integration and evaluation.
+
+The next phase is an operational integration and verification effort:
+
+1. Audit and connect the existing Layer 1 Intelligence Hub, Layer 2 resource/notation registry and validation, and Layer 3 Invocation Gateway and implementation components.
+2. Verify the complete task lifecycle: intake, decomposition, dependency planning, capability discovery, resource validation, authorization, invocation, execution/recovery, goal-level evaluation, and result delivery.
+3. Establish a baseline by running the existing test suite; classify environment/setup failures separately from code defects, repair regressions, and add integration/end-to-end tests.
+4. Produce reproducible end-to-end demonstrations for Calligraphy and the existing cross-domain workflow, then probe the limits with an unfamiliar task.
+5. Document installation, configuration, startup, example runs, expected outputs, and troubleshooting.
+
+Layer 2 validation and Layer 3 fail-closed authorization remain mandatory. Test results must only be reported as passing after actual successful execution. The stable release baseline remains v0.6.1; continue on `dev-0.6` and do not create a release, pull request, merge, or version bump without explicit direction.
+
+**Guiding principle:** make the existing UNH-AGI work first; verify it end to end; improve intelligence only after operational foundations are demonstrated.
