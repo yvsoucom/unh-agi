@@ -36,9 +36,11 @@ class GeneralIntelligenceHubTests(unittest.TestCase):
         self.assertTrue(result["evaluation"]["passed"])
 
     def test_unknown_title_fails_without_guessing(self):
-        with self.assertRaises(ValueError):
-            self.hub.run({"domain": "calligraphy", "title": "unknown poem"},
-                         principal=self.principal)
+        result = self.hub.run({"domain": "calligraphy", "title": "unknown poem"},
+                              principal=self.principal)
+        self.assertFalse(result["success"])
+        self.assertEqual(result["failed_step"], "knowledge")
+        self.assertEqual(result["status"], "failed")
 
     def test_missing_adapter_is_explicit(self):
         hub = GeneralIntelligenceHub(self.domain.registry, self.domain.gateway)
