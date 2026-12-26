@@ -306,3 +306,15 @@ The next development work should prioritize, in order:
 Milestone 14 is not cancelled as a research direction; it is deferred until the current architecture has demonstrated reliable integrated operation and benchmarkable end-to-end behavior. Further autonomous learning, strategy optimization, recursive self-improvement, and other advanced intelligence features should be justified by observed system needs rather than added merely as new milestones.
 
 The agreed development principle is: **make the existing UNH-AGI work first; verify it end to end; improve intelligence only after operational foundations are demonstrated.** Continue development on the persistent `dev-0.6` branch. Keep the stable release baseline at v0.6.1, and do not create a release, pull request, merge, or version bump unless the user explicitly requests it.
+
+## Follow-up decision — document and proceed with operational integration
+
+After agreeing to defer Milestone 14, the user confirmed that the README should be updated and this discussion saved. The README now records operational integration and verification as the immediate development priority.
+
+The next work should begin with a repository and test-baseline audit before making further code changes. Inspect the current package structure, entry points, configuration and persistence contracts, existing tests, and documented run commands. Run the available tests where the environment permits, record actual outcomes, and distinguish code failures from setup or environment failures. Use those findings to identify the smallest necessary integration fixes and add end-to-end coverage.
+
+The operational acceptance path remains: task intake → Layer 1 decomposition and dependency planning → Layer 2 capability/resource discovery and validation → Layer 3 authorization and invocation → execution/recovery → goal-level evaluation and result delivery. Establish reproducible Calligraphy and cross-domain demonstrations, then use an unfamiliar task to identify limits. Improve setup and troubleshooting documentation as needed.
+
+No Milestone 14 implementation, code changes, release, pull request, merge, or version bump was authorized by this discussion. Continue on `dev-0.6`; retain v0.6.1 as the stable release baseline. Preserve mandatory Layer 2 validation and fail-closed Layer 3 authorization, and never claim tests pass unless they have actually run successfully.
+
+The agreed principle remains: **make the existing UNH-AGI work first; verify it end to end; improve intelligence only after operational foundations are demonstrated.**
