@@ -1,6 +1,6 @@
 [project]
 name = "unh-agi"
-version = "0.6.0"
+version = "0.6.1"
 description = "Universal Notation Hypothesis AGI research prototype"
 requires-python = ">=3.10"
 
