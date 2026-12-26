@@ -1,1 +1,4 @@
-"""UNH-AGI research prototype. Copyright (c) 2026 Lican Huang. MIT License."""
+"""UNH-AGI Intelligence Hub."""
+from intelligence_hub.orchestration import GeneralIntelligenceHub
+
+__all__ = ["GeneralIntelligenceHub"]
