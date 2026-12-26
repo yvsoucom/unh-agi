@@ -288,3 +288,21 @@ Architecture and safety boundaries:
 - Tests were added but have not been executed in this environment.
 
 The intended integrated loop is: plan → execute through the authorized gateway → evaluate task outcome → inspect reasoning and execution evidence → retrieve relevant approved knowledge/experience → formulate bounded recommendations or hypotheses → human review and separately authorized validation. Recursive improvement remains advisory until supported by independent benchmarks, reproducible experiments and explicit governance.
+
+
+## Development priority decision — make UNH-AGI operational before adding more intelligence milestones
+
+The user questioned whether the proposed Milestone 14 (Autonomous Cognitive Strategy Selection, Adaptive Reasoning and Benchmark-Driven Intelligence Optimization) is necessary now. The decision is **to defer Milestone 14 and other nonessential intelligence expansion**. The immediate objective is to make the existing UNH-AGI prototype work as one integrated, reproducible system before pursuing further intelligence improvements.
+
+The next development work should prioritize, in order:
+
+1. **Architecture integration:** verify and connect the existing Layer 1 Intelligence Hub, Layer 2 Universal Notation/Resource Hub, and Layer 3 Invocation Gateway/implementation components. Ensure the Milestones 7–13 capabilities are integrated where useful rather than remaining isolated modules.
+2. **End-to-end task lifecycle:** demonstrate the complete path from user task intake through decomposition, dependency planning, Layer 2 capability/resource discovery and validation, Layer 3 authorization and invocation, execution/recovery, and goal-level evaluation/result delivery.
+3. **Reliability and correctness:** identify and fix integration defects, inconsistent contracts, configuration and persistence issues, error handling gaps, and recovery edge cases. Preserve fail-closed authorization and mandatory Layer 2 validation.
+4. **Execute and repair tests:** run the existing test suite, distinguish failures from environment/setup problems, fix regressions, and add meaningful integration and end-to-end coverage. Do not report tests as passing unless they were actually executed successfully.
+5. **Working demonstrations:** establish reproducible end-to-end demonstrations for Calligraphy and the existing cross-domain workflow, then evaluate at least one unfamiliar task to expose generality limits.
+6. **Reproducible setup and documentation:** document dependencies, installation, configuration, startup, example tasks, expected outputs, and troubleshooting so another developer can run the prototype reliably.
+
+Milestone 14 is not cancelled as a research direction; it is deferred until the current architecture has demonstrated reliable integrated operation and benchmarkable end-to-end behavior. Further autonomous learning, strategy optimization, recursive self-improvement, and other advanced intelligence features should be justified by observed system needs rather than added merely as new milestones.
+
+The agreed development principle is: **make the existing UNH-AGI work first; verify it end to end; improve intelligence only after operational foundations are demonstrated.** Continue development on the persistent `dev-0.6` branch. Keep the stable release baseline at v0.6.1, and do not create a release, pull request, merge, or version bump unless the user explicitly requests it.
