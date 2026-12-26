@@ -92,3 +92,18 @@ python -m unittest tests.test_general_intelligence_hub -v
 ```
 
 The Calligraphy intake adapter is a deterministic reference adapter, not a general natural-language understanding model. Tests are committed but have not been run as part of this milestone.
+
+
+## Cross-domain coordination (Milestone 6)
+
+The General Intelligence Hub now supports per-step domain constraints in a composite plan. The Calligraphy + Music reference workflow discovers resources independently from `domain.calligraphy` and `domain.music`, invokes each through the shared gateway, and evaluates the integrated outputs. The Music resource emits symbolic events only; it does not synthesize audio.
+
+See [Milestone 6 — Cross-Domain Intelligence and Coordination](docs/UNH-AGI-Cross-Domain-Coordination-Milestone-6.md), the [cross-domain tests](tests/test_cross_domain_coordination.py), and the [project discussion record](docs/UNH-AGI-Project-Discussion-Record.md).
+
+Run the focused tests with:
+
+```bash
+python -m unittest tests.test_cross_domain_coordination -v
+```
+
+The tests are committed but have not been executed as part of this milestone.
