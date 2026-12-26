@@ -4,9 +4,9 @@
 **License:** MIT  
 **Copyright:** (c) 2026 Lican Huang
 
-UNH-AGI is a local research prototype for investigating the **Universal Notation Hypothesis**: whether a general intelligence architecture can coordinate knowledge, notations, interpreters, implementations, and tools through explicit, validated representations.
+UNH-AGI is a local research prototype for demonstrating the **Universal Notation Hypothesis**: if general intelligence can understand, reason, and communicate through structured notations—with large language models (LLMs) being a plausible existing foundation for some of these capabilities—then the UNH three-layer architecture may provide a systematic path for connecting that intelligence to the broad range of physical-world intelligence and capabilities. Through notation systems, shared infrastructure, and interpretation/implementation, the architecture aims to connect abstract understanding and reasoning with perception, modeling, planning, control, and action across physical systems, devices, machines, and tools. This is a research hypothesis and architectural objective, not a claim that current LLMs already possess complete general intelligence or that UNH-AGI can already control all physical systems.
 
-The current repository contains a three-layer architecture, local reference workflows, and a growing set of planning, execution, learning, reasoning, and meta-evaluation components. It is a research prototype—not a claim that AGI has been achieved.
+The current repository contains an early implementation of the three-layer architecture, local reference workflows, and a growing set of planning, execution, learning, reasoning, and meta-evaluation components. The project is intended to demonstrate and progressively validate the pathway from notation-based general intelligence to coordinated physical-world capabilities; it remains a research prototype, not a claim that AGI or universal physical intelligence has been achieved.
 
 > **Current development priority:** make the existing system work as one integrated, reproducible application; verify it end to end; only then add further intelligence capabilities.
 
