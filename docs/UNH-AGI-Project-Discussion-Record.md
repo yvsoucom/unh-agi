@@ -166,13 +166,15 @@ The user requested implementation of Milestone 9 and persistence of the discussi
 
 Retries are deliberately restricted: a retry occurs only when the gateway marks the failure retryable and the selected operation manifest explicitly declares idempotency. The autonomous planner now carries operation idempotency and side-effect metadata into resolved plan steps. The executor returns partial outputs and traces on failure, does not schedule downstream batches after a required step fails, and can reuse previously completed outputs only when the step specification and built input fingerprints match exactly. A supplied replanner may revise the plan after a failed step or inadequate goal evaluation.
 
-The executor uses bounded thread-pool parallelism. It does not implement durable checkpoints, resource quotas/rate limiting, automatic rollback or compensation. Those remain future work; side-effecting operations require explicit domain-specific compensation before recovery can safely undo them. The executor does not invoke specialist handlers directly and does not bypass gateway authorization.
+The executor uses bounded thread-pool parallelism. To support concurrent gateway lookups, the SQLite-backed Layer 2 resource registry now uses a thread-shareable connection with serialized access to registry operations. The semantic planner also enforces published lifecycle and passing validation status regardless of decomposer-supplied constraints. The executor does not implement durable checkpoints, resource quotas/rate limiting, automatic rollback or compensation. Those remain future work; side-effecting operations require explicit domain-specific compensation before recovery can safely undo them. The executor does not invoke specialist handlers directly and does not bypass gateway authorization.
 
 Implementation paths:
 - `intelligence_hub/execution/autonomous_executor.py`
 - `intelligence_hub/execution/__init__.py`
 - `intelligence_hub/planning/autonomous_planner.py`
+- `universal_notation_hub/registry/resource_registry.py`
 - `tests/test_autonomous_execution.py`
+- `tests/test_resource_registry.py`
 - `docs/UNH-AGI-Autonomous-Execution-Parallel-Scheduling-Recovery-Milestone-9.md`
 
 The tests cover concurrent independent work, dependency scheduling, safe retry conditions, reuse of unchanged outputs, and bounded replanning. Tests are committed but have not been executed in this environment.
