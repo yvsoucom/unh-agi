@@ -334,3 +334,42 @@ The revised README makes these distinctions explicit:
 7. **Development direction:** Milestone 14 remains deferred while operational integration, end-to-end testing, reproducible demonstrations, unfamiliar-task evaluation, and setup documentation take priority.
 
 The README retains the stable v0.6.1 release baseline and the persistent `dev-0.6` workflow. No source-code behavior, version, release, pull request, or merge was changed as part of this documentation correction.
+
+## Architecture clarification — General Intelligence Hub and the notation lifecycle
+
+The user confirmed that the three architectural layers should be described explicitly as **hubs**, and clarified the intended scope of Layer 1. The agreed terminology for the architecture description is:
+
+1. **Layer 1 — General Intelligence Hub**
+2. **Layer 2 — Universal Notation and Resource Hub**
+3. **Layer 3 — Interpretation and Implementation Hub**
+
+These are functional hubs and do not imply that each must be deployed as a separate physical server or process.
+
+### Layer 1: General Intelligence Hub
+
+Layer 1 is broader than task planning or orchestration. Its responsibilities include the full intellectual path from user input to a formal, representable and solvable task:
+
+- Understand natural-language, structured, multimodal and file-based user input; extract intent, goals, context, constraints, preferences and expected outcomes; ask for clarification when necessary.
+- Understand and formalize the task, including scope, requirements, assumptions and success criteria.
+- Identify the relevant specialist domain or combination of domains, including interdisciplinary dependencies.
+- Discover and evaluate available domain-specific notation systems through Layer 2; match notation systems to the task based on expressive adequacy, semantics, versions, constraints, compatibility and available implementations.
+- Author task-specific notation instances using existing notation systems.
+- Detect representational gaps and propose, author, extend or evolve notation-system definitions when existing systems are inadequate.
+- Decompose tasks, construct dependency graphs, identify parallel opportunities and alternatives, coordinate execution through the controlled Layer 3 boundary, and evaluate outcomes.
+- Use reasoning, learning and meta-reasoning to improve task understanding, notation selection, planning and problem-solving under appropriate governance.
+
+### Distinguish notation instances from notation systems
+
+Two activities must remain conceptually separate:
+
+- **Task-specific notation authoring** creates a particular representation or instance using an existing notation system.
+- **Notation-system development/evolution** creates or changes the underlying representational system, such as its grammar, semantics, constraints, mappings or version.
+
+Layer 1 performs the intellectual analysis and authors proposals. Layer 2 provides controlled registration, validation, versioning, provenance, lifecycle management and publication. Layer 3 provides compatible composers, interpreters, runtimes and implementations. A proposed notation system must not become trusted or operational merely because Layer 1 generated it; validation and governance remain necessary.
+
+### Hub boundaries and current implementation status
+
+Layer 2 is shared notation and resource infrastructure, not the component that understands user intent or independently decides how to solve a task. Layer 3 supplies interpretation and implementation capabilities, while the Invocation Gateway remains the policy-enforcing authorization and execution boundary.
+
+This clarification records the intended architecture. It does not claim that the current prototype already has general multimodal understanding, robust domain inference, general notation-system authoring/evolution, or a fully integrated end-to-end lifecycle. Existing deterministic adapters and modular Milestones 7–13 remain bounded implementation capabilities. Development continues on dev-0.6; v0.6.1 remains the stable release baseline. No source-code behavior, release, pull request, merge or version bump is authorized by this documentation update.
+
