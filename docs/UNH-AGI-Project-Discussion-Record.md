@@ -77,3 +77,26 @@ Implementation paths:
 - `implementation_hub/domains/calligraphy/__init__.py`
 - `tests/test_calligraphy_reference_domain.py`
 - `docs/UNH-AGI-Calligraphy-Reference-Domain-Milestone-4.md`
+
+
+## Milestone 5 — General Intelligence Hub integration decisions
+
+The next increment extends the existing deterministic IntelligenceAgent and lexical notation discovery rather than replacing them. A separate resource-oriented orchestration path is added under `intelligence_hub/orchestration`.
+
+1. The General Intelligence Hub owns adapter selection, plan resolution, Layer 2 provider discovery, ordered execution, trace capture, and outcome evaluation.
+2. Domain task adapters interpret domain-specific input and declare capability/operation/schema requirements. They build step inputs and evaluate outputs, but they do not select concrete resource IDs.
+3. Layer 2 selects eligible resources using required capability, domain, notation compatibility, lifecycle status, and validation status. The initial selection policy is deterministic by resource ID and version, with candidate count and rationale recorded.
+4. Layer 3 operations are invoked only through the existing InvocationGateway. The gateway remains responsible for independent authorization and route enforcement.
+5. A CalligraphyTaskAdapter is the first demonstration. It requests four capabilities (text lookup, score composition, score validation, SVG rendering); the orchestration core discovers the providers from manifests rather than hardcoding resource IDs.
+6. The adapter's natural-language intake is deliberately narrow and deterministic. Structured tasks are supported; the text shortcut recognizes a small set of Calligraphy/书法 requests and the known 静夜思 poem. This is not a claim of general language understanding.
+7. Dry-run resolves the entire plan without dispatch. Missing adapters or capabilities fail explicitly. Unknown poem titles are not guessed.
+8. The first planner uses ordered sequential steps. Dependency DAGs, parallel execution, semantic provider ranking, health-aware failover, replanning, retries, compensation, asynchronous jobs, and AD-CDE-generated adapters remain future work.
+9. The milestone demonstrates an extensible orchestration boundary; it does not establish AGI. The committed tests have not been executed in this milestone.
+
+Implementation paths:
+- `intelligence_hub/orchestration/general_intelligence.py`
+- `intelligence_hub/orchestration/__init__.py`
+- `intelligence_hub/__init__.py`
+- `implementation_hub/domains/calligraphy/task_adapter.py`
+- `tests/test_general_intelligence_hub.py`
+- `docs/UNH-AGI-General-Intelligence-Hub-Milestone-5.md`
