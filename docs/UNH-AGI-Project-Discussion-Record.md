@@ -318,3 +318,19 @@ The operational acceptance path remains: task intake → Layer 1 decomposition a
 No Milestone 14 implementation, code changes, release, pull request, merge, or version bump was authorized by this discussion. Continue on `dev-0.6`; retain v0.6.1 as the stable release baseline. Preserve mandatory Layer 2 validation and fail-closed Layer 3 authorization, and never claim tests pass unless they have actually run successfully.
 
 The agreed principle remains: **make the existing UNH-AGI work first; verify it end to end; improve intelligence only after operational foundations are demonstrated.**
+
+## README consistency review — clarify v0.5 history and current implementation status
+
+The user identified that the root README's v0.5 section was confusing and requested a careful update consistent with the recorded design decisions and implemented code. The root README was rewritten to distinguish the current v0.6.1 baseline, historical v0.5 route optimization, the three-layer architecture, reference workflows, and the modular Milestones 7–13 components.
+
+The revised README makes these distinctions explicit:
+
+1. **v0.5 is historical:** quality-aware notation-mapping route selection is described as an earlier capability based on declared reliability, semantic-loss, and execution-cost metadata—not as a new/current release feature or empirically calibrated optimization.
+2. **Core architecture:** Layer 1 plans and coordinates; Layer 2 registers, validates, discovers, and resolves resources but does not authorize or execute them; Layer 3 invocation remains behind the fail-closed Invocation Gateway and explicitly injected authorization/transport adapters.
+3. **Reference demonstrations vs. modular milestones:** the existing CLI commands are described as deterministic demonstrations assembled by `unh_setup.py`. The README explicitly avoids implying that all Milestones 7–13 are already integrated into one autonomous runtime.
+4. **Milestones 7–13:** the README summarizes dependency planning, injected-provider semantic planning, bounded execution/recovery, experience memory, reviewed knowledge intake and lexical retrieval, scientific-discovery protocols, and advisory meta-reasoning with their important limitations.
+5. **Verification honesty:** test commands are documented, but no claim is made that the complete suite currently passes. A fresh baseline must be run in the target environment.
+6. **Research boundaries:** deterministic/narrow adapters, heuristic metadata, lexical retrieval, caller-supplied knowledge, human review, symbolic-only Music, SVG text-layout Calligraphy rendering, and mandatory Layer 2/Layer 3 controls are stated plainly.
+7. **Development direction:** Milestone 14 remains deferred while operational integration, end-to-end testing, reproducible demonstrations, unfamiliar-task evaluation, and setup documentation take priority.
+
+The README retains the stable v0.6.1 release baseline and the persistent `dev-0.6` workflow. No source-code behavior, version, release, pull request, or merge was changed as part of this documentation correction.
