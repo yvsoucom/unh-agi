@@ -31,8 +31,8 @@ class AutonomousTaskPlanner:
             raise AutonomousPlanningError(f"{step.get('step_id')}: operation is required")
         constraints = dict(step.get("constraints") or {})
         constraints["exclude_resource_ids"] = sorted(set(constraints.get("exclude_resource_ids", [])) | set(excluded))
-        constraints.setdefault("allowed_statuses", ["published"])
-        constraints.setdefault("required_validation_status", "passed")
+        constraints["allowed_statuses"] = ["published"]
+        constraints["required_validation_status"] = "passed"
         candidates = self.registry.search({
             "required_capabilities": [capability],
             "domain_ids": ([step["domain_id"]] if step.get("domain_id") else goal.get("domain_ids", [])),
