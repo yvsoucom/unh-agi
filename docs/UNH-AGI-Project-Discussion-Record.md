@@ -183,3 +183,31 @@ The tests cover concurrent independent work, dependency scheduling, safe retry c
 ## Release version correction — Milestone 9
 
 The user clarified that the project remains on the `0.6.x` release line and that the Milestone 9 increment must be versioned as `0.6.1`, not `0.7.0`. Accordingly, the Milestone 9 branch updates the README release heading, `pyproject.toml`, and `VERSION` to `0.6.1`. Milestone 8 remains `0.6.0`; Milestone 9 is a patch increment over it. The project pull requests are integrated into the repository's existing default branch, `master` (the open PRs were already targeting `master`; no separate `main` branch is assumed).
+
+
+## Development workflow decision — use `dev-0.6`
+
+The user directed that ongoing development from this point forward should take place on one long-lived branch, `dev-0.6`, rather than creating a new branch for every milestone. The branch was created from the integrated `master` baseline at v0.6.1. Future 0.6-series milestone work should be committed directly to `dev-0.6`; integrate to `master` only when the user requests a release/integration. Do not create per-milestone branches unless explicitly requested.
+
+## Milestone 10 — Autonomous Learning, Experience Memory and Strategic Self-Improvement
+
+The user requested implementation of Milestone 10 and asked to save this discussion. Work was performed directly on `dev-0.6`, keeping the stable release baseline at v0.6.1.
+
+Implemented:
+- `intelligence_hub/learning/experience_memory.py`: thread-safe SQLite experience store; append-only compact run records; goal/plan fingerprints; domain, strategy, tags, outcome, evaluation, step and replan metadata; aggregate strategy statistics; persisted proposals and review decisions.
+- `intelligence_hub/learning/strategic_learner.py`: minimum-sample and observed-gap thresholds; descriptive comparison of strategy outcomes; creates proposals for controlled held-out experiments; does not claim causal learning.
+- `intelligence_hub/learning/__init__.py`: public exports.
+- `intelligence_hub/execution/autonomous_executor.py`: optional experience-memory integration records terminal success/failure outcomes; memory write errors are reported separately and do not invalidate execution.
+- `tests/test_experience_memory.py`: privacy boundary, statistics, evidence thresholds, explicit review, and concurrent writes.
+- `tests/test_autonomous_learning_integration.py`: optional executor-memory integration.
+- `docs/UNH-AGI-Autonomous-Learning-Experience-Memory-Strategic-Self-Improvement-Milestone-10.md`: design, API, tests, boundaries and acceptance criteria.
+- `README.md`: development branch and Milestone 10 summary.
+
+Safety and research boundaries:
+- Raw goals/prompts, operation inputs, outputs, credentials and artifact contents are not persisted by the experience memory; goal and plan fingerprints are stored instead.
+- Strategy comparisons are observational associations and may be confounded.
+- Proposals require explicit human review. Approval records the decision but does not deploy or apply a policy/code change.
+- No model-weight training, autonomous code modification, automatic provider promotion, permission changes, or unsupervised production rollout is claimed.
+- Tests were added but have not been run in this environment.
+
+The intended controlled loop is: execute → record compact evidence → aggregate outcomes → propose a bounded experiment → human review. Stable release version remains 0.6.1; Milestone 10 development is on `dev-0.6`.
