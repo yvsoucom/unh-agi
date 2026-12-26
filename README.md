@@ -107,3 +107,10 @@ python -m unittest tests.test_cross_domain_coordination -v
 ```
 
 The tests are committed but have not been executed as part of this milestone.
+
+
+## Task decomposition and dependency-graph planner (Milestone 7)
+
+Layer 1 now validates adapter-proposed task graphs, detects missing dependencies and cycles, computes deterministic topological order, and exposes dependency batches showing parallel-ready work. Legacy plans remain sequential by default. The Calligraphy + Music reference workflow identifies rendering and symbolic music composition as independently ready after score validation. The current executor still runs sequentially; concurrent dispatch and autonomous decomposition of arbitrary tasks are future work.
+
+See [Milestone 7](docs/UNH-AGI-Task-Decomposition-and-Dependency-Graph-Planner-Milestone-7.md), [dependency graph tests](tests/test_dependency_graph.py), and the [project discussion record](docs/UNH-AGI-Project-Discussion-Record.md).
