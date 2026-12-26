@@ -170,7 +170,7 @@ def resource_manifests() -> list[dict[str, Any]]:
         "lifecycle_status": "published",
         "invocation": {"protocol": "local-python", "endpoint_ref": "local://calligraphy/reference-domain"},
         "provenance": {"publisher": "UNH-AGI Calligraphy Reference Domain", "license": "MIT"},
-        "validation": {"status": "passed", "evidence_refs": ["test:calligraphy-reference-domain-v1"]},
+        "validation": {"status": "passed", "evidence_refs": ["self-assessment:calligraphy-reference-domain-v1"]},
         "access_policy": {"visibility": "registered", "authentication_profile": "local-principal",
                           "allowed_operations": []},
         "notation_support": [{"notation_system_id": NOTATION_ID, "versions": [VERSION], "role": "consumer"}],
