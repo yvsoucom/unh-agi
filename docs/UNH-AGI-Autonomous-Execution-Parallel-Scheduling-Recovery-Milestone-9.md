@@ -11,7 +11,9 @@ Advance the Milestone 8 resolved-plan output into controlled execution. Execute 
 
 - `intelligence_hub/execution/autonomous_executor.py`: dependency-aware scheduler, bounded retries, evaluation feedback, recovery loop and completed-output reuse.
 - `intelligence_hub/execution/__init__.py`: public exports.
-- `intelligence_hub/planning/autonomous_planner.py`: resolved steps now carry operation idempotency and side-effect metadata from the Layer 2 manifest.
+- `intelligence_hub/planning/autonomous_planner.py`: resolved steps now carry operation idempotency and side-effect metadata from the Layer 2 manifest; resource eligibility is fixed to published and validated resources.
+- `universal_notation_hub/registry/resource_registry.py`: SQLite access is serialized with a re-entrant lock on a thread-shareable connection so parallel gateway requests can safely resolve manifests.
+- `tests/test_resource_registry.py`: concurrent registry read coverage.
 - `tests/test_autonomous_execution.py`: concurrency, dependency ordering, safe retries, completed-step reuse and replan-limit tests.
 
 ## Execution model
