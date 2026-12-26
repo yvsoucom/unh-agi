@@ -23,7 +23,7 @@ Each stage is a separately registered resource and is invoked through the same p
 | `calligraphy.validator` | notation_validator | `validate_score` |
 | `calligraphy.renderer` | implementation_engine | `render_svg` |
 
-All four manifests are versioned at `1.0.0`, declare CWSR-Lite support, and are registered as published with passing reference-test evidence. This is prototype metadata, not third-party certification.
+All four manifests are versioned at `1.0.0`, declare CWSR-Lite support, and are registered as published with a self-assessment validation marker so the local reference pipeline can be exercised through the gateway. This is not evidence of executed CI tests or third-party certification.
 
 ## CWSR-Lite score
 
