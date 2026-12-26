@@ -373,3 +373,24 @@ Layer 2 is shared notation and resource infrastructure, not the component that u
 
 This clarification records the intended architecture. It does not claim that the current prototype already has general multimodal understanding, robust domain inference, general notation-system authoring/evolution, or a fully integrated end-to-end lifecycle. Existing deterministic adapters and modular Milestones 7–13 remain bounded implementation capabilities. Development continues on dev-0.6; v0.6.1 remains the stable release baseline. No source-code behavior, release, pull request, merge or version bump is authorized by this documentation update.
 
+## Architecture clarification — three internal layers, with hubs for external project integration
+
+The user clarified that the three layers should not be titled as three separate “hubs.” The three layers describe the capabilities and responsibilities of UNH-AGI itself:
+
+1. **Layer 1 — General Intelligence**
+2. **Layer 2 — Universal Notation and Resource Infrastructure**
+3. **Layer 3 — Interpretation and Implementation**
+
+UNH-AGI is intended to perform functions across all three layers using components and resources within its own project/deployment. The architecture does not require it to depend on three external hubs or to outsource a layer.
+
+The word **hub** instead describes an integration/discovery mechanism through which UNH-AGI can connect to other independent projects and invoke their capabilities. Examples include notation hubs, resource registries, specialist capability hubs, and implementation/service hubs. Such external projects are resource providers, not replacements for UNH-AGI's own layers.
+
+The intended interaction is:
+
+- Layer 1 understands the user task and decides which capabilities are needed, whether internal or external.
+- Layer 2 discovers and resolves notation systems, resources, capabilities, versions, compatibility, provenance, and validation information. It can use internal registries and connect to external registries/hubs.
+- Layer 3 interprets and implements the selected representations using internal implementations or authorized external project resources. Invocation of external resources passes through the controlled Invocation Gateway and its authorization and policy checks.
+
+The system should prefer a suitable internal capability when available, but may use an external project when it provides a suitable capability or resource. External discovery does not imply trust or permission to execute. Validation, provenance, compatibility, authorization, and execution controls remain mandatory.
+
+This is an architectural clarification, not a claim that general-purpose external federation or every internal three-layer capability is already fully implemented. Existing implementation limitations remain as documented. Development remains on the dev-0.6 branch; stable release baseline remains v0.6.1. No source-code behavior, release, pull request, merge, or version bump is authorized by this clarification.
