@@ -56,3 +56,24 @@ Implementation paths:
 - `universal_notation_hub/gateway/__init__.py`
 - `tests/test_invocation_gateway.py`
 - `docs/UNH-AGI-Invocation-Gateway-Milestone-3.md`
+
+
+## Milestone 4 — Calligraphy Reference Domain decisions
+
+The first end-to-end specialist domain is implemented as a deterministic CWSR-Lite reference pipeline.
+
+1. Domain ID is `domain.calligraphy`; notation ID is `notation.cwsr-lite@1.0.0`.
+2. Four independently registered resources form the domain: knowledge lookup, notation composer, notation validator, and SVG renderer.
+3. Every stage is invoked through the shared Invocation Gateway using the same resource registry and an explicit principal authorized for the calligraphy domain. The domain adapter is local/in-process and makes no external network requests.
+4. The knowledge corpus contains the classical poem `静夜思` as a demonstration entry. Unknown titles are not guessed; callers must supply exact text. User-supplied text is preserved.
+5. CWSR-Lite records source text, title/author, style, layout, canvas dimensions, and ordered glyph positions. The validator checks notation/version, style/layout, canvas bounds, and glyph/text sequence consistency.
+6. The renderer emits SVG text layout. Font selection is a rendering hint; brush pressure, ink physics, paper texture, and authentic brush-stroke generation are not claimed. PNG/PDF export is not part of this increment.
+7. Resource manifests carry prototype publication and validation metadata backed by local reference tests; this is not independent certification.
+8. The end-to-end response includes the score, validation result, SVG artifact, resource versions, and explicit evaluation checks.
+
+Implementation paths:
+- `implementation_hub/domains/calligraphy/reference_domain.py`
+- `implementation_hub/domains/calligraphy/cwsr-lite-score.schema.json`
+- `implementation_hub/domains/calligraphy/__init__.py`
+- `tests/test_calligraphy_reference_domain.py`
+- `docs/UNH-AGI-Calligraphy-Reference-Domain-Milestone-4.md`
