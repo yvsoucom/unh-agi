@@ -309,6 +309,15 @@
           ]
         }
       }
+    },
+    "capabilities": {
+      "type": "array",
+      "description": "Stable capability tags used by Layer 1 discovery in addition to operation IDs.",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
     }
   }
 }
