@@ -178,3 +178,18 @@ python -m unittest tests.test_milestone_12_scientific_discovery -v
 ```
 
 Tests are committed but have not been executed in this environment.
+
+
+## Meta-reasoning and cognitive architecture (Milestone 13)
+
+Layer 1 now includes a bounded meta-cognitive review layer. `CognitiveArchitecture` evaluates plan-graph integrity, execution trace reliability, goal-evaluation evidence and replanning overhead; it produces transparent heuristic diagnostics and recommendations. Optional injected collaborators connect experience/knowledge retrieval, strategic learning analysis and scientific hypothesis generation. The SQLite journal stores fingerprints and compact diagnostics rather than raw task payloads. Reflection is bounded and advisory: it does not modify plans, policies, code, permissions, model weights or resource manifests.
+
+See [Milestone 13 implementation notes](docs/UNH-AGI-Autonomous-Meta-Reasoning-Cognitive-Architecture-Self-Evaluation-Milestone-13.md) and [Milestone 13 tests](tests/test_milestone_13_metacognition.py).
+
+Run the focused tests with:
+
+```bash
+python -m unittest tests.test_milestone_13_metacognition -v
+```
+
+Tests are committed but have not been executed in this environment.
