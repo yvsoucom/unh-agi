@@ -1,4 +1,4 @@
-# UNH-AGI v0.7.0
+# UNH-AGI v0.6.1
 
 **Author:** Lican Huang  
 **License:** MIT License  
@@ -10,7 +10,7 @@ UNH-AGI is a local research prototype for investigating the Universal Notation H
 2. **Universal Notation Hub (Layer 2):** notation registration, repositories, validation, mappings, capability discovery, versioning and provenance.
 3. **Interpretation and Implementation Hub (Layer 3):** notation interpreters, domain implementations, execution dispatch and evaluation.
 
-## New in v0.7
+## New in v0.6.1
 
 - **Dependency-aware parallel execution:** Layer 1 schedules independent ready steps concurrently with a configurable worker limit.
 - **Self-correcting recovery:** bounded failure/evaluation replanning can preserve unchanged completed outputs using step/input fingerprints.
