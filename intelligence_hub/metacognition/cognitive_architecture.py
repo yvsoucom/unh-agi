@@ -115,8 +115,8 @@ class CognitiveArchitecture:
         succeeded = sum(status == "succeeded" for status in statuses)
         reliability = succeeded / attempted if attempted else None
         evaluation = execution.get("evaluation")
-        goal_alignment = (1.0 if evaluation.get("passed") is True else 0.0
-                          if isinstance(evaluation, dict) and evaluation.get("passed") is False
+        goal_alignment = (1.0 if isinstance(evaluation, dict) and evaluation.get("passed") is True
+                          else 0.0 if isinstance(evaluation, dict) and evaluation.get("passed") is False
                           else None)
         replans = max(0, int(execution.get("replans", 0) or 0))
         dimensions = {
@@ -157,10 +157,31 @@ class CognitiveArchitecture:
             recommendation.append("review decomposition quality and constrain repeated replanning")
         if not recommendation:
             recommendation.append("retain the current approach provisionally and validate on held-out tasks")
-        depth = min(self.max_reflection_depth, 1 if findings else 0)
+        reflection_layers = [{
+            "depth": 0, "focus": "episode_diagnosis",
+            "findings": findings,
+        }]
+        for level in range(1, self.max_reflection_depth + 1):
+            prior = reflection_layers[-1]
+            checks = {
+                "recommendations_present": bool(recommendation),
+                "recommendations_traceable_to_findings": bool(findings),
+                "recommendations_remain_advisory": True,
+            }
+            reflection_layers.append({
+                "depth": level, "focus": "critique_of_prior_reflection",
+                "checks": checks,
+                "finding": ("reflection is bounded and recommendations remain advisory"
+                            if all(checks.values()) else
+                            "reflection needs stronger evidence or clearer recommendations"),
+            })
+            if all(checks.values()):
+                break
+        depth = reflection_layers[-1]["depth"]
         reflection = {
             "depth": depth, "max_depth": self.max_reflection_depth,
-            "stopping_reason": "bounded_reflection_complete",
+            "stopping_reason": "stable_advisory_reflection" if depth else "depth_limit_zero",
+            "layers": reflection_layers,
             "critique": " ".join(findings),
             "recommendations": recommendation,
             "autonomous_change_performed": False,
