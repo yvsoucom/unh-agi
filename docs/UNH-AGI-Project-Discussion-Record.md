@@ -178,3 +178,8 @@ Implementation paths:
 - `docs/UNH-AGI-Autonomous-Execution-Parallel-Scheduling-Recovery-Milestone-9.md`
 
 The tests cover concurrent independent work, dependency scheduling, safe retry conditions, reuse of unchanged outputs, and bounded replanning. Tests are committed but have not been executed in this environment.
+
+
+## Release version correction — Milestone 9
+
+The user clarified that the project remains on the `0.6.x` release line and that the Milestone 9 increment must be versioned as `0.6.1`, not `0.7.0`. Accordingly, the Milestone 9 branch updates the README release heading, `pyproject.toml`, and `VERSION` to `0.6.1`. Milestone 8 remains `0.6.0`; Milestone 9 is a patch increment over it. The project pull requests are integrated into the repository's existing default branch, `master` (the open PRs were already targeting `master`; no separate `main` branch is assumed).
