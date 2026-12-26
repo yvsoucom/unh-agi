@@ -10,6 +10,17 @@ UNH-AGI is a local research prototype for investigating the Universal Notation H
 2. **Universal Notation Hub (Layer 2):** notation registration, repositories, validation, mappings, capability discovery, versioning and provenance.
 3. **Interpretation and Implementation Hub (Layer 3):** notation interpreters, domain implementations, execution dispatch and evaluation.
 
+## Development on `dev-0.6` — Milestone 10
+
+The active development branch is `dev-0.6`; ongoing 0.6-series milestone work is committed there to avoid creating a separate branch for every milestone. The stable release baseline remains v0.6.1 until a release is explicitly prepared.
+
+- **Experience memory:** optional local SQLite storage of compact execution evidence and irreversible goal/plan fingerprints; raw prompts, inputs, outputs, credentials, and artifacts are not stored.
+- **Strategic learning proposals:** outcome statistics can suggest controlled strategy experiments after minimum evidence thresholds.
+- **Human-governed improvement:** proposals require explicit review; approval does not automatically modify code, permissions, provider rankings, or runtime policy.
+- **Executor integration:** the autonomous executor can optionally record terminal run outcomes without making learning-store availability a prerequisite for execution.
+
+See [Milestone 10 implementation notes](docs/UNH-AGI-Autonomous-Learning-Experience-Memory-Strategic-Self-Improvement-Milestone-10.md). Tests are added but have not yet been executed in this environment.
+
 ## New in v0.6.1
 
 - **Dependency-aware parallel execution:** Layer 1 schedules independent ready steps concurrently with a configurable worker limit.
