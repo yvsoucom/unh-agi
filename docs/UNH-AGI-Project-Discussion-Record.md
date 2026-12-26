@@ -1,0 +1,38 @@
+# UNH-AGI Project Discussion Record
+
+**Record type:** Consolidated decision log (not a verbatim chat transcript)  
+**Project repository:** `yvsoucom/unh-agi`  
+**Branch:** `master`
+
+## Decisions retained from the discussions
+
+1. UNH-AGI is a research hypothesis based on the Universal Notation Hypothesis, not a claim that the current prototype is already AGI.
+2. The architecture has three principal functional layers:
+   - Layer 1: domain-independent General Intelligence Hub.
+   - Layer 2: distributed Knowledge and Universal Notation Hub.
+   - Layer 3: Interpretation and Implementation Hub.
+3. Multimodal input is an interface to the architecture, not a fourth principal layer. AD-CDE, safety, evaluation, governance, and observability are cross-cutting capabilities.
+4. The core task lifecycle is: understand intent, discover capabilities, select resources, compose a notation instance, validate it, interpret/execute it, evaluate the outcome, and deliver the result.
+5. Specialist domains may be human-developed, agent-developed, or collaboratively developed. Routing among prebuilt specialists alone does not establish AGI; generality must be demonstrated through unfamiliar tasks, transfer, adaptation, resource composition, and outcome evaluation.
+6. The Calligraphy Project is the first proposed reference specialist domain. The system should verify the requested poem and text rather than silently assume ambiguous content.
+7. AD-CDE is a controlled process: identify capability gaps, research approved sources, develop knowledge/notation/composer/interpreter resources, test in isolation, obtain expert review and required approval, then register versioned resources.
+8. Resource discovery is distinct from trust and authorization. Credentials must not be embedded in manifests. Notation validity, execution success, and user-goal success are separate evaluation stages.
+9. The ten research and development branches are organizational workstreams, not ten runtime layers.
+10. Development proceeds from contracts and Layer 2 registry/discovery to invocation gateway, Calligraphy integration, cross-domain workflows, controlled AD-CDE, and generality evaluation.
+
+## Durable project documents
+
+- [Master Research and Development Roadmap](../docs/UNH-AGI-Master-Research-and-Development-Roadmap.md)
+- [Technical Architecture Specification v1.0](../docs/UNH-AGI-Technical-Architecture-Specification-v1.0.md)
+- [Contract schemas v1](../schemas/v1/README.md)
+- [Layer 2 registry implementation note](../docs/UNH-AGI-Layer-2-Registry-Implementation.md)
+
+## Current implementation decision
+
+The current repository already contained a basic in-memory notation registry and lexical capability discovery. The next increment therefore extends the existing Layer 2 architecture with a separate versioned resource-manifest registry, SQLite persistence, exact capability filtering, and stable-ID route resolution. This avoids replacing notation-specific registration while adding the broader resource catalog required by the architecture.
+
+The first implementation is deliberately local and deterministic. It does not yet provide remote federation, semantic capability search, endpoint health checking, authentication, or execution. Those require subsequent adapters and the Layer 3 invocation gateway.
+
+## User request and project persistence
+
+The project owner asked that the discussions and project be saved in GitHub. The repository is the durable project record. This file preserves the substantive decisions and design direction; it does not claim to reproduce every chat message verbatim.
