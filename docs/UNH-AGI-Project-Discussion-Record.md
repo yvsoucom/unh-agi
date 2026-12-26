@@ -36,3 +36,23 @@ The first implementation is deliberately local and deterministic. It does not ye
 ## User request and project persistence
 
 The project owner asked that the discussions and project be saved in GitHub. The repository is the durable project record. This file preserves the substantive decisions and design direction; it does not claim to reproduce every chat message verbatim.
+
+
+## Milestone 3 — Invocation Gateway decisions
+
+The next implementation increment adds a separate Layer 3 invocation gateway between Layer 2 resource resolution and specialist execution.
+
+1. Resource discovery and route resolution are not authorization. The gateway independently checks the caller and resource policy.
+2. The gateway fails closed if no authorization provider or trusted transport adapter is configured.
+3. It resolves an exact resource version, requires published lifecycle status and passing validation evidence, confirms the operation exists, and checks supplied schema identifiers against the registered operation.
+4. The initial gateway accepts injected authorization and transport callables only. It does not perform arbitrary network requests, load plugins, execute shell commands, or resolve credentials itself.
+5. Secret-shaped fields are rejected in request context. Credentials belong to a secure runtime/transport identity mechanism.
+6. Dry-run performs validation and authorization but does not dispatch. Timeouts are bounded and normalized into protocol responses.
+7. The first version uses standard-library envelope checks and schema-reference matching. Full JSON Schema payload validation, schema dereferencing, async jobs/cancellation, idempotency enforcement, audit persistence, and production transport hardening remain future work.
+8. Mock-based tests are added; they do not contact external services. Their execution status must be reported separately from their creation.
+
+Implementation paths:
+- `universal_notation_hub/gateway/invocation_gateway.py`
+- `universal_notation_hub/gateway/__init__.py`
+- `tests/test_invocation_gateway.py`
+- `docs/UNH-AGI-Invocation-Gateway-Milestone-3.md`
