@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yvsoucom/unh-agi/blob/master/schemas/v1/notation-manifest.schema.json",
+  "title": "UNH-AGI Notation System Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "notation_system_id",
+    "name",
+    "version",
+    "domain_ids",
+    "description",
+    "serialization",
+    "semantics",
+    "validation",
+    "compatibility",
+    "provenance"
+  ],
+  "properties": {
+    "notation_system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$"
+    },
+    "domain_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "serialization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "media_type"
+      ],
+      "properties": {
+        "media_type": {
+          "type": "string"
+        },
+        "encoding": {
+          "type": "string"
+        },
+        "schema_ref": {
+          "type": "string"
+        },
+        "grammar_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "abstract_syntax_ref": {
+      "type": "string"
+    },
+    "semantics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "semantic_model_ref": {
+          "type": "string"
+        },
+        "units_and_conventions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "constraint_id",
+          "description"
+        ],
+        "properties": {
+          "constraint_id": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "error",
+              "warning",
+              "advisory"
+            ]
+          }
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "validator_resource_ids",
+        "test_vectors"
+      ],
+      "properties": {
+        "validator_resource_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "test_vectors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "conformance_suite_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy"
+      ],
+      "properties": {
+        "policy": {
+          "enum": [
+            "exact",
+            "semver",
+            "declared_compatibility_matrix"
+          ]
+        },
+        "compatible_versions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "breaking_change_policy": {
+          "type": "string"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publisher"
+      ],
+      "properties": {
+        "publisher": {
+          "type": "string"
+        },
+        "source_uri": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "license": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "testing",
+        "published",
+        "deprecated",
+        "retired"
+      ]
+    },
+    "documentation_uri": {
+      "type": "string",
+      "format": "uri"
+    }
+  }
+}
