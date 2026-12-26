@@ -31,6 +31,8 @@ class AutonomousTaskPlanner:
             raise AutonomousPlanningError(f"{step.get('step_id')}: operation is required")
         constraints = dict(step.get("constraints") or {})
         constraints["exclude_resource_ids"] = sorted(set(constraints.get("exclude_resource_ids", [])) | set(excluded))
+        constraints["allowed_statuses"] = ["published"]
+        constraints["required_validation_status"] = "passed"
         candidates = self.registry.search({
             "required_capabilities": [capability],
             "domain_ids": ([step["domain_id"]] if step.get("domain_id") else goal.get("domain_ids", [])),
@@ -52,6 +54,8 @@ class AutonomousTaskPlanner:
             **{k: deepcopy(v) for k, v in step.items() if k not in {"resource_id", "resource_version"}},
             "resource_id": manifest["resource_id"], "resource_version": manifest["version"],
             "input_schema": operation.get("input_schema"), "output_schema": operation.get("output_schema"),
+            "idempotent": operation.get("idempotent") is True,
+            "side_effect_class": operation.get("side_effect_class", "unknown"),
             "provider_candidates": len(candidates),
             "selection_reason": {"capability": capability, "operation": operation_id,
                 "domain": step.get("domain_id", goal.get("domain_ids")), "candidate_count": len(candidates),
