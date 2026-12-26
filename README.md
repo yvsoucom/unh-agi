@@ -21,6 +21,15 @@ The active development branch is `dev-0.6`; ongoing 0.6-series milestone work is
 
 See [Milestone 10 implementation notes](docs/UNH-AGI-Autonomous-Learning-Experience-Memory-Strategic-Self-Improvement-Milestone-10.md). Tests are added but have not yet been executed in this environment.
 
+## Milestone 11 — Knowledge acquisition, semantic retrieval and cross-domain transfer
+
+- **Provenance-first intake:** caller-supplied knowledge candidates require source URI, source type and license, receive a content hash, and remain quarantined until human review.
+- **Semantic experience retrieval:** relevant past runs are ranked using explainable token overlap over compact metadata and explicit tags.
+- **Cross-domain transfer candidates:** strategies with sufficient successful evidence and shared task tags can be recommended for target-domain validation; no automatic policy changes occur.
+- **Approved-knowledge retrieval:** only reviewed knowledge is searchable, with provenance retained.
+
+See [Milestone 11 implementation notes](docs/UNH-AGI-Autonomous-Knowledge-Acquisition-Semantic-Retrieval-Cross-Domain-Transfer-Milestone-11.md) and `tests/test_milestone_11_learning.py`. Tests are added but have not yet been executed.
+
 ## New in v0.6.1
 
 - **Dependency-aware parallel execution:** Layer 1 schedules independent ready steps concurrently with a configurable worker limit.
