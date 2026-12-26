@@ -26,6 +26,7 @@ class CrossDomainCoordinationTests(unittest.TestCase):
         domains = {step["selection_reason"]["domain_match"] for step in result["plan"]}
         self.assertEqual(domains, {"domain.calligraphy", "domain.music"})
         self.assertEqual(result["plan"][-1]["resource_id"], "music.accompaniment.composer")
+        self.assertEqual(result["dependency_graph"]["parallel_ready_batches"][-1], ["render", "music"])
 
     def test_cross_domain_execution_coordinates_outputs(self):
         result = self.hub.run({
