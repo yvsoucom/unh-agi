@@ -36,6 +36,16 @@ python __main__.py notation-lab
 python -m unittest discover -s tests -v
 ```
 
+## Layer 2 resource registry (initial implementation)
+
+A versioned SQLite-backed resource registry is available in `universal_notation_hub.registry`. It supports resource manifest registration, exact capability filtering, domain/lifecycle/validation/notation constraints, multi-version lookup, and stable-ID route resolution. The resolver returns route metadata only; it does not authenticate callers or invoke remote services. See [the implementation note](docs/UNH-AGI-Layer-2-Registry-Implementation.md) and [the project discussion record](docs/UNH-AGI-Project-Discussion-Record.md).
+
+Run its focused tests with:
+
+```bash
+python -m unittest tests.test_resource_registry -v
+```
+
 ## Adaptive route model
 
 For each mapping edge, the prototype combines three declared quantities:
