@@ -9,6 +9,8 @@ from __future__ import annotations
 import json
 import re
 import sqlite3
+from functools import wraps
+import threading
 from pathlib import Path
 from urllib.parse import urlsplit
 from typing import Any, Iterable, Optional
@@ -26,6 +28,14 @@ class AmbiguousResourceError(RegistryError):
     pass
 
 
+def _synchronized(method):
+    @wraps(method)
+    def wrapper(self, *args, **kwargs):
+        with self._lock:
+            return method(self, *args, **kwargs)
+    return wrapper
+
+
 class ResourceRegistry:
     """SQLite-backed registry for versioned UNH-AGI resource manifests.
 
@@ -35,9 +45,10 @@ class ResourceRegistry:
 
     def __init__(self, database: str | Path = ":memory:"):
         self.database = str(database)
+        self._lock = threading.RLock()
         if self.database != ":memory:":
             Path(self.database).parent.mkdir(parents=True, exist_ok=True)
-        self._connection = sqlite3.connect(self.database)
+        self._connection = sqlite3.connect(self.database, check_same_thread=False)
         self._connection.row_factory = sqlite3.Row
         self._connection.execute(
             """CREATE TABLE IF NOT EXISTS resources (
@@ -90,6 +101,7 @@ class ResourceRegistry:
         if not isinstance(manifest["validation"], dict) or "status" not in manifest["validation"]:
             raise RegistryError("validation.status is required")
 
+    @_synchronized
     def register(self, manifest: dict[str, Any], *, replace: bool = False) -> dict[str, Any]:
         """Register a manifest. Existing resource/version pairs are immutable by default."""
         self._validate(manifest)
@@ -113,6 +125,7 @@ class ResourceRegistry:
         self._connection.commit()
         return json.loads(payload)
 
+    @_synchronized
     def get(self, resource_id: str, version: Optional[str] = None) -> dict[str, Any]:
         if version:
             row = self._connection.execute(
@@ -134,6 +147,7 @@ class ResourceRegistry:
             )
         return json.loads(rows[0]["manifest_json"])
 
+    @_synchronized
     def search(self, query: dict[str, Any]) -> list[dict[str, Any]]:
         """Find resources matching all required capabilities and declared constraints."""
         if not isinstance(query, dict):
@@ -210,6 +224,7 @@ class ResourceRegistry:
             "access_policy": manifest["access_policy"],
         }
 
+    @_synchronized
     def close(self) -> None:
         self._connection.close()
 
