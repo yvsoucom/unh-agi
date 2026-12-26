@@ -1,1 +1,4 @@
-"""UNH-AGI research prototype. Copyright (c) 2026 Lican Huang. MIT License."""
+"""Calligraphy specialist-domain implementations."""
+from .reference_domain import CalligraphyReferenceDomain
+
+__all__ = ["CalligraphyReferenceDomain"]
