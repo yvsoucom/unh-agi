@@ -1,7 +1,7 @@
 # UNH-AGI Technical Architecture Specification — Version 1.0
 **Status:** Proposed technical baseline  
 **Repository:** `yvsoucom/unh-agi`  
-**Target baseline:** Existing v0.5.0 research prototype  
+**Target baseline:** Existing v0.6.1 research prototype  
 **Specification date:** 2026-12-26
 
 ## 0. Document conventions and implementation status
@@ -22,7 +22,7 @@ Examples use illustrative identifiers and schemas. They are not live endpoints o
 
 ## 1. Scope and design objectives
 
-UNH-AGI investigates a distributed general-intelligence architecture based on the Universal Notation Hypothesis (UNH). The architecture separates domain-independent task orchestration from distributed knowledge/notation resources and execution capabilities.
+UNH-AGI investigates a distributed general-intelligence architecture based on the Universal Notation Hypothesis (UNH). The architecture separates domain-independent general intelligence—including user/task understanding and notation-system development—from shared notation/resource infrastructure and specialist interpretation/implementation capabilities.
 
 Version 1.0 establishes:
 1. Three-layer component boundaries and responsibilities.
@@ -35,11 +35,11 @@ Version 1.0 establishes:
 8. A staged implementation plan aligned with the existing prototype.
 
 Primary design objectives:
-- Domain independence in Layer 1.
+- Domain-independent general intelligence in Layer 1, including user-input understanding, task formalization, domain identification, notation discovery/matching, notation authoring, and notation-system development/evolution.
 - Extensibility through independently developed specialist domains.
 - Explicit machine-readable contracts.
 - Stable resource identity independent of endpoint location.
-- Inspectable notation instances between task understanding and execution.
+- Inspectable notation instances between task understanding and execution, with a governed lifecycle for proposing, validating, publishing, and evolving notation systems.
 - Separation of syntax validity, semantic validity, compatibility, execution success, and outcome quality.
 - Safe, observable, recoverable distributed execution.
 - Evidence-based claims about capability and generality.
@@ -55,57 +55,62 @@ Non-objectives for this specification:
 
 The architecture has three principal functional layers. A multimodal user interface is an entry point. Domain Development and Evolution (AD-CDE), safety, evaluation, observability, and governance are cross-cutting capabilities rather than additional principal layers.
 
-### 2.1 Layer 1 — Intelligence Hub
+### 2.1 Layer 1 — General Intelligence Hub
 
-**Purpose:** Convert user intent into a plan, discover capabilities, orchestrate resources, and evaluate results.
+**Purpose:** Understand user input and intent, understand and formalize tasks, identify relevant domains, discover and select suitable domain-specific notation systems, author task representations, develop or evolve notation systems when needed, plan work, coordinate execution, and evaluate outcomes.
 
-Core components:
-- Input Gateway: accepts text, voice transcripts, images, video descriptions, files, and structured inputs.
-- Task Understanding: extracts intent, entities, goals, constraints, context, and expected outputs.
-- Task Model: maintains a normalized task representation.
-- Planner: decomposes tasks into ordered or dependent subtasks.
-- Capability Resolver: queries Layer 2 for required resources.
-- Resource Selector: ranks compatible candidates against policy and task constraints.
-- Workflow Orchestrator: invokes resources and manages state, retries, and dependencies.
-- Result Validator: checks outputs against contracts and original task criteria.
-- Feedback Manager: handles clarification, user feedback, and controlled updates.
+The General Intelligence Hub is the system's domain-independent intelligence. It is not merely a task planner or workflow orchestrator. It is responsible for deciding what a user is asking, what problem must be solved, which representational capabilities are appropriate, and whether existing notation systems are sufficient.
 
-Layer 1 MUST NOT assume that a resource is trustworthy merely because it is discoverable. It MUST use declared contracts and policy checks before invocation. It SHOULD remain agnostic to the internal implementation language and platform of a specialist resource.
+Core responsibilities and components:
 
-### 2.2 Layer 2 — Universal Notation and Knowledge Hub
+- **Input Understanding:** accepts and interprets natural-language, structured, multimodal, and file-based user input. Extracts intent, goals, context, constraints, preferences, and expected outcomes; identifies ambiguity and requests clarification when needed.
+- **Task Understanding and Formalization:** identifies the actual problem, task type, scope, requirements, constraints, assumptions, and success criteria; creates and maintains a structured task model.
+- **Domain Identification:** identifies one or more specialist domains, including interdisciplinary relationships and cross-domain dependencies.
+- **Notation Discovery and Matching:** queries Layer 2 for available domain-specific notation systems; assesses expressive adequacy, semantics, versions, constraints, compatibility, and available composers/interpreters/implementations; selects one or more suitable systems.
+- **Task-specific Notation Authoring:** creates notation instances, compositions, mappings, or other formal task representations using selected existing notation systems.
+- **Notation System Development and Evolution:** detects representational gaps; researches, proposes, authors, extends, or evolves notation-system definitions when existing systems cannot adequately express the task. New or changed systems remain proposals until independently validated and accepted through Layer 2 governance.
+- **Planning and Decomposition:** decomposes tasks into subtasks, identifies dependencies and parallel opportunities, compares alternative strategies, and creates a validated task/workflow graph.
+- **Execution Coordination:** coordinates Layer 3 capabilities through Layer 2 discovery and the controlled Invocation Gateway boundary; monitors progress and supports bounded recovery or replanning.
+- **Evaluation and Metacognition:** evaluates results against the user's goals and evidence, reflects on task understanding and notation suitability, and uses learning/reasoning capabilities to propose improvements under governance.
 
-**Purpose:** Register, describe, discover, relate, validate, and resolve knowledge and notation resources.
+The distinction between notation authoring and notation-system development is normative: **authoring** creates a task-specific instance using an existing system; **system development** creates or changes the representational system itself. Layer 1 MUST NOT treat discovery as proof of trust, compatibility as authorization, or execution success as proof of goal achievement. It MUST use Layer 2 validation and the Layer 3 authorization boundary before operational execution.
+
+### 2.2 Layer 2 — Universal Notation and Resource Hub
+
+**Purpose:** Provide the shared, universal infrastructure through which notation systems, notation instances, knowledge, capabilities, and implementation resources can be described, registered, versioned, discovered, related, validated, and resolved.
 
 Core components:
 - Resource Registry: stable identities and resource manifests.
 - Capability Catalog: searchable supported tasks and operations.
 - Knowledge Catalog: knowledge bases, ontologies, facts, rules, references, and provenance.
-- Notation Catalog: notation specifications, grammar, semantics, constraints, versions, and mappings.
+- Notation Catalog: notation-system specifications, grammars, semantics, constraints, versions, lifecycle status, and mappings.
+- Notation Instance Catalog or Storage References: optional indexing and references for authored task representations, subject to privacy and retention policy.
 - Composer Catalog: composer capabilities and compatible notation systems.
 - Interpreter/Implementation Catalog: execution capabilities and supported notation versions.
 - Compatibility Resolver: checks producer/consumer and version compatibility.
+- Validation and Provenance Services: record origin, review, verification status, evidence, and lifecycle decisions.
 - Route Resolver: maps stable resource IDs to current invocation routes.
-- Trust and Provenance Service: records origin, verification, status, and evidence.
 - Hub Federation Adapter: discovers resources from authorized remote hubs.
 
-Layer 2 is not necessarily the storage location of all resource content. It may hold metadata and references to resources hosted elsewhere.
+Layer 2 is the common infrastructure and source of discoverable resource metadata; it is not the intelligence that decides what the user means or independently authors new notation systems. It does not itself authorize or execute resources. It may store metadata and references while resource content and implementations remain hosted elsewhere. Layer 1 may propose new or revised notation systems; publication, versioning, validation, and lifecycle management occur through controlled Layer 2 processes.
 
 ### 2.3 Layer 3 — Interpretation and Implementation Hub
 
-**Purpose:** Interpret validated notation instances and execute them through compatible implementations.
+**Purpose:** Interpret and validate task representations expressed in notation systems, then implement them through compatible specialist capabilities to produce computational or real-world outcomes.
 
 Core components:
 - Execution Dispatcher.
-- Notation Compatibility Checker.
+- Notation Compatibility Checker and runtime semantic validation.
 - Interpreter Registry/Adapter.
+- Composer/Transformation Adapters where composition is an implementation capability.
 - Runtime Adapter (software, model, API, simulator, device, or human-supervised operation).
 - Sandbox and Permission Enforcement.
 - Job Manager for asynchronous execution.
 - Artifact Manager.
 - Execution Trace and Telemetry.
-- Outcome Evaluator.
+- Outcome Evaluator and result/artifact delivery.
 
-Layer 3 MUST distinguish a successful dispatch from a successful execution and from a task outcome that meets the user's intent.
+Layer 3 provides the operational means to interpret, transform, implement, and execute representations. It MUST distinguish successful dispatch from successful execution and from an outcome that satisfies the user's intent. All controlled invocation remains subject to the Invocation Gateway and its authorization, policy, and trusted-transport requirements.
 
 ### 2.4 Cross-cutting capabilities
 
