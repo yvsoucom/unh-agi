@@ -44,6 +44,17 @@ class AutonomousPlanningTests(unittest.TestCase):
                          ["music", "render"])
         self.assertEqual(plan["steps"][0]["resource_id"], "calligraphy.knowledge")
         self.assertTrue(all("resource_id" in s for s in plan["steps"]))
+        self.assertTrue(all(s["idempotent"] for s in plan["steps"]))
+
+    def test_semantic_constraints_cannot_weaken_resource_validation_policy(self):
+        def constrained(goal):
+            return {"steps": [{"step_id": "lookup", "intent": "lookup",
+                "required_capability": "calligraphy.text.lookup", "operation": "lookup_text",
+                "domain_id": "domain.calligraphy",
+                "constraints": {"allowed_statuses": ["testing"],
+                                "required_validation_status": "failed"}}]}
+        plan = AutonomousTaskPlanner(self.env.registry, constrained).plan({"goal": "lookup"})
+        self.assertEqual(plan["steps"][0]["resource_id"], "calligraphy.knowledge")
 
     def test_decomposer_cannot_select_concrete_resource(self):
         def unsafe(goal):
