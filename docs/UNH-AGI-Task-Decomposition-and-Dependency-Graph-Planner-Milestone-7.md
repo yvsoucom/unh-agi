@@ -1,3 +1,10 @@
+<!--
+Copyright (c) 2026 Lican Huang
+<!--
+SPDX-License-Identifier: MIT
+See the LICENSE file in the project root for the full license text.
+-->
+
 # Milestone 7 — General Task Decomposition and Dependency-Graph Planner
 
 **Status:** Implemented as a deterministic planning increment; runtime execution remains sequential.  

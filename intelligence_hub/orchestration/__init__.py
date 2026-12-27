@@ -1,3 +1,7 @@
+# Copyright (c) 2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for the full license text.
+
 """General Intelligence Hub orchestration primitives."""
 from intelligence_hub.orchestration.dependency_graph import (
     DependencyGraph, DependencyGraphError, PlanSchedule,

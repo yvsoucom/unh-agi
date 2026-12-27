@@ -1,3 +1,7 @@
+# Copyright (c) 2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for the full license text.
+
 """Cross-domain adapter coordinating Calligraphy and symbolic Music resources."""
 from __future__ import annotations
 from typing import Any

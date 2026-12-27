@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for the full license text.
+
 """Provenance-first knowledge intake with quarantine and explicit review.
 
 The component accepts material supplied by an approved caller; it does not crawl

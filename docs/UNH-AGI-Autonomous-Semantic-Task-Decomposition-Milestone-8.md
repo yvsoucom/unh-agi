@@ -1,3 +1,10 @@
+<!--
+Copyright (c) 2026 Lican Huang
+<!--
+SPDX-License-Identifier: MIT
+See the LICENSE file in the project root for the full license text.
+-->
+
 # Milestone 8 — Autonomous Semantic Task Decomposition and Adaptive Planning
 
 **Status:** Initial planning subsystem implemented; semantic inference is provider-injected and execution integration remains a follow-on.  

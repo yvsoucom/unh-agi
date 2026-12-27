@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for the full license text.
+
 """UNH-AGI research prototype. Copyright (c) 2026 Lican Huang. MIT License."""
 """Shared contracts for notation, capability and agentic engineering."""
 from dataclasses import dataclass, field

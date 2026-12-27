@@ -1,3 +1,10 @@
+<!--
+Copyright (c) 2026 Lican Huang
+<!--
+SPDX-License-Identifier: MIT
+See the LICENSE file in the project root for the full license text.
+-->
+
 # UNH-AGI Contract Schemas — v1
 
 This directory contains the initial JSON Schema Draft 2020-12 contracts for Milestone 1 (Contract Baseline) of the UNH-AGI Technical Architecture Specification v1.0.

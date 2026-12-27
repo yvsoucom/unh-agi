@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for the full license text.
+
 """Evidence-based strategic improvement proposals; never self-modifies policy.
 
 Copyright (c) 2026 Lican Huang. MIT License; see LICENSE.
