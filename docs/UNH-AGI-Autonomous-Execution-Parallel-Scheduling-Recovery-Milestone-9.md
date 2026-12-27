@@ -1,3 +1,9 @@
+<!--
+Copyright (c) 2026 Lican Huang
+SPDX-License-Identifier: MIT
+See the LICENSE file in the project root for the full license text.
+-->
+
 # Milestone 9 — Autonomous Execution, Parallel Scheduling and Self-Correcting Recovery
 
 **Status:** Initial execution and recovery subsystem implemented; tests committed but not executed in this environment.  

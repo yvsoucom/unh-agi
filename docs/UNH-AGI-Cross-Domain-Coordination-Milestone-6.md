@@ -1,3 +1,9 @@
+<!--
+Copyright (c) 2026 Lican Huang
+SPDX-License-Identifier: MIT
+See the LICENSE file in the project root for the full license text.
+-->
+
 # UNH-AGI Milestone 6 — Cross-Domain Intelligence and Coordination
 
 **Status:** Initial local reference integration  

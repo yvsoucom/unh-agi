@@ -1,3 +1,9 @@
+<!--
+Copyright (c) 2026 Lican Huang
+SPDX-License-Identifier: MIT
+See the LICENSE file in the project root for the full license text.
+-->
+
 # Milestone 13 — Autonomous Meta-Reasoning, Cognitive Architecture, Self-Evaluation and Recursive Intelligence Improvement
 
 ## Objective

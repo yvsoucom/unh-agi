@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for the full license text.
+
 """Structured hypothesis generation and human-governed experiment design.
 
 This module produces testable proposals from explicit evidence metadata. It does

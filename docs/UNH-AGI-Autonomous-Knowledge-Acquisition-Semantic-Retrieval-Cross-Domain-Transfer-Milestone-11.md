@@ -1,3 +1,9 @@
+<!--
+Copyright (c) 2026 Lican Huang
+SPDX-License-Identifier: MIT
+See the LICENSE file in the project root for the full license text.
+-->
+
 # Milestone 11 — Autonomous Knowledge Acquisition, Semantic Experience Retrieval and Cross-Domain Transfer Learning
 
 **Status:** Implemented on `dev-0.6`  

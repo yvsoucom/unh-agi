@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for the full license text.
+
 """Bounded meta-reasoning and self-evaluation for the UNH-AGI cognitive architecture.
 
 This layer evaluates completed planning/execution episodes, records compact

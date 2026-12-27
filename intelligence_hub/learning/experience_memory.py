@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for the full license text.
+
 """Privacy-conscious, append-only experience memory for UNH-AGI.
 
 Only compact run metadata and outcome evidence are stored. Raw goals, prompts,

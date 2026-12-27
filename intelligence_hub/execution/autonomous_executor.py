@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for the full license text.
+
 """Dependency-aware parallel execution and bounded self-correcting recovery.
 
 All resource calls are dispatched through the Layer 3 Invocation Gateway.
